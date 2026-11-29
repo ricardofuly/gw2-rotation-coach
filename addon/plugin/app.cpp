@@ -12,38 +12,6 @@ namespace fs = std::filesystem;
 
 namespace rc::plugin {
 
-// ---------------- Worker ----------------
-Worker::Worker() {
-  thread_ = std::thread([this] {
-    for (;;) {
-      std::function<void()> job;
-      {
-        std::unique_lock lock(m_);
-        cv_.wait(lock, [this] { return stop_ || !jobs_.empty(); });
-        if (stop_) return;
-        job = std::move(jobs_.front());
-        jobs_.pop_front();
-      }
-      job();
-    }
-  });
-}
-Worker::~Worker() {
-  {
-    std::lock_guard lock(m_);
-    stop_ = true;
-  }
-  cv_.notify_all();
-  if (thread_.joinable()) thread_.join();
-}
-void Worker::post(std::function<void()> job) {
-  {
-    std::lock_guard lock(m_);
-    jobs_.push_back(std::move(job));
-  }
-  cv_.notify_one();
-}
-
 // ---------------- App ----------------
 namespace {
 const char* kindName(EvKind k) {
@@ -63,7 +31,12 @@ const char* kindName(EvKind k) {
 }
 }  // namespace
 
-App::App(AddonAPI_t* api) : api_(api) {
+App::App(AddonAPI_t* api)
+    : api_(api), worker_([this](const std::string& err) {
+        std::lock_guard lock(m_);
+        busy_ = false;
+        status_ = err;
+      }) {
   const char* d = api->Paths_GetAddonDirectory("RotationCoach");
   dir_ = fs::path(reinterpret_cast<const char8_t*>(d ? d : "RotationCoach"));
   std::error_code ec;
@@ -71,18 +44,29 @@ App::App(AddonAPI_t* api) : api_(api) {
   settingsFile_ = dir_ / "settings.json";
   settings_ = loadSettings(settingsFile_);
   setLanguage(settings_.language);
+  debugEvents_ = settings_.debugEvents;
+  selectedRotation_ = settings_.selectedRotation;
+  engineCfg_ = settings_.engine;
   skills_ = std::make_unique<SkillDb>(dir_ / "cache", winHttpGet);
   store_ = std::make_unique<RotationStore>(dir_ / "rotations", winHttpGet);
 }
 
-App::~App() { saveSettingsNow(); }
-
-void App::saveSettingsNow() { saveSettings(settings_, settingsFile_); }
-
-void App::toggleVisible() {
-  settings_.visible = !settings_.visible;
+App::~App() {
+  worker_.stop();  // no job may touch members while we save and tear down
   saveSettingsNow();
 }
+
+void App::saveSettingsNow() {
+  Settings copy = settings_;
+  {
+    std::lock_guard lock(m_);
+    copy.selectedRotation = selectedRotation_;
+  }
+  settings_.selectedRotation = copy.selectedRotation;
+  saveSettings(copy, settingsFile_);
+}
+
+void App::toggleVisible() { toggleRequested_ = true; }
 
 void App::onCombat(const EvCombatData* data) {
   if (!data || !data->ev) return;  // ev == nullptr → agent update
@@ -91,7 +75,7 @@ void App::onCombat(const EvCombatData* data) {
     if (e.kind == EvKind::CombatEnter) inCombat_ = true;
     if (e.kind == EvKind::CombatExit) inCombat_ = false;
     if (engine_) engine_->onEvent(e);
-    if (settings_.debugEvents && e.kind != EvKind::DamageToTarget) {
+    if (debugEvents_ && e.kind != EvKind::DamageToTarget) {
       char line[160];
       std::snprintf(line, sizeof line, "%llu %s skill=%u value=%d", static_cast<unsigned long long>(e.timeMs),
                     kindName(e.kind), e.skillId, e.value);
@@ -102,9 +86,9 @@ void App::onCombat(const EvCombatData* data) {
 }
 
 void App::activate(const StoredRotation& r) {
-  engine_ = std::make_unique<RotationEngine>(r.rotation, *skills_, settings_.engine);
+  engine_ = std::make_unique<RotationEngine>(r.rotation, *skills_, engineCfg_);
   activeFile_ = r.file;
-  settings_.selectedRotation = relUtf8(r.file, store_->dir());
+  selectedRotation_ = relUtf8(r.file, store_->dir());
   auto ids = r.rotation.allSkills();
   worker_.post([this, ids] { skills_->ensure(ids); });
 }
@@ -123,7 +107,7 @@ void App::refreshRotations() {
     available_ = std::move(list);
     const StoredRotation* pick = nullptr;
     for (const auto& r : available_) {
-      if (relUtf8(r.file, store_->dir()) == settings_.selectedRotation) pick = &r;
+      if (relUtf8(r.file, store_->dir()) == selectedRotation_) pick = &r;
     }
     if (!pick && !available_.empty()) pick = &available_.front();
     if (pick) activate(*pick);

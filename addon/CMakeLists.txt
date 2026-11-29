@@ -29,12 +29,12 @@ target_link_libraries(rc_core PUBLIC nlohmann_json::nlohmann_json PRIVATE miniz)
 # ---- plugin sources that are pure logic, also compiled into the tests ----
 set(PLUGIN_TESTABLE_SRC
   plugin/arc_adapter.cpp plugin/mumble_spec.cpp plugin/rotation_store.cpp plugin/skill_db.cpp
-  plugin/settings.cpp plugin/i18n.cpp)
+  plugin/settings.cpp plugin/i18n.cpp plugin/worker.cpp)
 
 # ---- tests ----
 file(GLOB TEST_SRC CONFIGURE_DEPENDS tests/*.cpp)
 add_executable(rc_tests ${TEST_SRC} ${PLUGIN_TESTABLE_SRC})
-target_link_libraries(rc_tests PRIVATE rc_core doctest::doctest)
+target_link_libraries(rc_tests PRIVATE rc_core doctest::doctest miniz)
 if(MSVC)
   target_compile_options(rc_tests PRIVATE /wd5285)  # doctest specializes std::tuple
 endif()

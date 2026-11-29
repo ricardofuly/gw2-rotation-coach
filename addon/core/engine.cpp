@@ -8,6 +8,9 @@ namespace rc {
 namespace {
 
 constexpr uint64_t kPreviewCastMs = 1000;  // assumed time per cast when simulating the preview
+// A new foe only counts as a new target once the previous one has not been hit for this long
+// (cleave and adds make consecutive hits alternate between foes).
+constexpr uint64_t kTargetSwitchMs = 1500;
 
 bool conditionHolds(const Condition& c, const PlayerState& s, uint64_t now) {
   switch (c.type) {
@@ -84,6 +87,7 @@ void RotationEngine::reset() {
   sawDamage_ = false;
   lastDamageMs_ = 0;
   target_ = 0;
+  lastHit_.clear();
 }
 
 void RotationEngine::tick(uint64_t nowMs) {
@@ -92,6 +96,13 @@ void RotationEngine::tick(uint64_t nowMs) {
 
 void RotationEngine::onEvent(const Event& e) {
   if (e.kind == EvKind::MapChange) { reset(); return; }
+
+  // Coming back after a pause: the first rotation cast (which arrives before its damage) restarts the opener.
+  if (e.kind == EvKind::CastFire && all_.count(e.skillId) && sawDamage_ && pausedAt(e.timeMs)) {
+    if (rotation_.restarts(RestartOn::AfterPause)) restartOpener();
+    paused_ = false;
+    lastDamageMs_ = e.timeMs;  // activity resumed; the damage that follows is not another restart
+  }
 
   // What we recommended right before this event, to judge deviations in priority mode.
   uint32_t expected = 0;
@@ -110,14 +121,27 @@ void RotationEngine::onEvent(const Event& e) {
       break;
     case EvKind::DamageToTarget: {
       const bool wasPaused = pausedAt(e.timeMs);
-      const bool newTarget = target_ != 0 && e.targetId != 0 && e.targetId != target_;
+      bool newTarget = false;
+      if (target_ != 0 && e.targetId != 0 && e.targetId != target_) {
+        auto prev = lastHit_.find(target_);
+        auto mine = lastHit_.find(e.targetId);
+        const bool prevQuiet = prev == lastHit_.end() || e.timeMs - prev->second >= kTargetSwitchMs;
+        const bool freshFoe = mine == lastHit_.end() || e.timeMs - mine->second >= kTargetSwitchMs;
+        newTarget = prevQuiet && freshFoe;
+      }
       if ((wasPaused && sawDamage_ && rotation_.restarts(RestartOn::AfterPause)) ||
           (newTarget && rotation_.restarts(RestartOn::NewTarget)))
         restartOpener();
       paused_ = false;
       sawDamage_ = true;
       lastDamageMs_ = e.timeMs;
-      if (e.targetId != 0) target_ = e.targetId;
+      if (e.targetId != 0) {
+        target_ = e.targetId;
+        lastHit_[e.targetId] = e.timeMs;
+        if (lastHit_.size() > 64)  // forget foes not hit for a while
+          for (auto it = lastHit_.begin(); it != lastHit_.end();)
+            it = e.timeMs - it->second > 30000 ? lastHit_.erase(it) : std::next(it);
+      }
       break;
     }
     case EvKind::CastFire:

@@ -40,11 +40,12 @@ Result<JsonText> shareCodeToJson(std::string_view code) {
   auto bytes = base64UrlDecode(std::string_view(clean).substr(kSharePrefix.size()));
   if (!bytes || bytes->empty()) return std::string("Share code is corrupted or incomplete.");
 
-  size_t outLen = 0;
-  void* raw = tinfl_decompress_mem_to_heap(bytes->data(), bytes->size(), &outLen, 0);  // raw deflate, no zlib header
-  if (!raw) return std::string("Share code is corrupted or incomplete.");
-  std::string json(static_cast<const char*>(raw), outLen);
-  mz_free(raw);
+  // Raw deflate (no zlib header) into a bounded buffer: a rotation is a few KB, never more than kMaxJsonBytes.
+  // miniz cannot tell "corrupt" from "does not fit", so both get one message.
+  std::string json(kMaxJsonBytes, 0);
+  const size_t n = tinfl_decompress_mem_to_mem(json.data(), json.size(), bytes->data(), bytes->size(), 0);
+  if (n == TINFL_DECOMPRESS_MEM_TO_MEM_FAILED) return std::string("Share code is corrupted or too large.");
+  json.resize(n);
   return JsonText{std::move(json)};
 }
 

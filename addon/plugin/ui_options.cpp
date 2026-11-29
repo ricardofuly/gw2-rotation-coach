@@ -38,7 +38,11 @@ void App::renderOptions() {
       }
     }
     if (busy_) ImGui::TextDisabled("%s", tr("updating"));
-    if (!status_.empty()) ImGui::TextWrapped("%s", status_.c_str());
+    if (!status_.empty()) {
+      ImGui::PushTextWrapPos();
+      ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.55f, 1.0f), "%s", status_.c_str());
+      ImGui::PopTextWrapPos();
+    }
   }
 
   if (ImGui::Button(tr("importClipboard"))) {
@@ -54,7 +58,7 @@ void App::renderOptions() {
         busy_ = false;
         if (auto* s = std::get_if<StoredRotation>(&r)) {
           status_ = tr("imported");
-          settings_.selectedRotation = relUtf8(s->file, store_->dir());
+          selectedRotation_ = relUtf8(s->file, store_->dir());
         } else {
           status_ = std::get<std::string>(r);
         }
@@ -93,8 +97,10 @@ void App::renderOptions() {
   ImGui::Separator();
   ImGui::Text("%s", tr("display"));
   dirty |= ImGui::Checkbox(tr("showQueue"), &settings_.visible);
-  dirty |= ImGui::SliderFloat(tr("scale"), &settings_.scale, 0.5f, 3.0f, "%.2f");
-  dirty |= ImGui::SliderFloat(tr("opacity"), &settings_.opacity, 0.1f, 1.0f, "%.2f");
+  ImGui::SliderFloat(tr("scale"), &settings_.scale, 0.5f, 3.0f, "%.2f");
+  dirty |= ImGui::IsItemDeactivatedAfterEdit();
+  ImGui::SliderFloat(tr("opacity"), &settings_.opacity, 0.1f, 1.0f, "%.2f");
+  dirty |= ImGui::IsItemDeactivatedAfterEdit();
   dirty |= ImGui::Checkbox(tr("hideOutOfCombat"), &settings_.hideOutOfCombat);
   dirty |= ImGui::Checkbox(tr("locked"), &settings_.locked);
   dirty |= ImGui::Checkbox(tr("sound"), &settings_.soundOnDeviation);
@@ -120,20 +126,31 @@ void App::renderOptions() {
     int skip = static_cast<int>(e.openerSkipWindow), maxDev = static_cast<int>(e.maxDeviations);
     int preview = static_cast<int>(e.previewLength), flash = static_cast<int>(e.deviationFlashMs);
     float alac = static_cast<float>(e.alacrityRate);
-    bool changed = false;
+    bool changed = false, released = false;
     changed |= ImGui::SliderInt(tr("skipWindow"), &skip, 0, 10);
+    released |= ImGui::IsItemDeactivatedAfterEdit();
     changed |= ImGui::SliderInt(tr("maxDeviations"), &maxDev, 1, 20);
+    released |= ImGui::IsItemDeactivatedAfterEdit();
     changed |= ImGui::SliderInt(tr("previewLength"), &preview, 1, 8);
+    released |= ImGui::IsItemDeactivatedAfterEdit();
     changed |= ImGui::SliderInt(tr("flashMs"), &flash, 0, 3000);
+    released |= ImGui::IsItemDeactivatedAfterEdit();
     changed |= ImGui::SliderFloat(tr("alacrityRate"), &alac, 0.0f, 1.0f, "%.2f");
+    released |= ImGui::IsItemDeactivatedAfterEdit();
     if (changed) {
       e.openerSkipWindow = static_cast<uint32_t>(skip);
       e.maxDeviations = static_cast<uint32_t>(maxDev);
       e.previewLength = static_cast<uint32_t>(preview);
       e.deviationFlashMs = static_cast<uint32_t>(flash);
       e.alacrityRate = alac;
+    }
+    if (released) {  // rebuild the engine once, when the slider is let go
+      {
+        std::lock_guard lock(m_);
+        engineCfg_ = e;
+      }
       dirty = true;
-      refreshRotations();  // rebuild the engine with the new settings
+      refreshRotations();
     }
   }
 
@@ -148,7 +165,10 @@ void App::renderOptions() {
   }
 
   // --- Debug ---
-  dirty |= ImGui::Checkbox(tr("debugEvents"), &settings_.debugEvents);
+  if (ImGui::Checkbox(tr("debugEvents"), &settings_.debugEvents)) {
+    debugEvents_ = settings_.debugEvents;
+    dirty = true;
+  }
   if (settings_.debugEvents) {
     std::lock_guard lock(m_);
     ImGui::BeginChild("##rcdebug", ImVec2(0, 200), true);

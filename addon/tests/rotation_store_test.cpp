@@ -154,3 +154,21 @@ TEST_CASE("SkillDb fetches only missing ids and uses cache when HTTP fails") {
   CHECK(offline.baseRechargeMs(5) == 8000u);
   CHECK(offline.shortName(999) == "#999");
 }
+
+TEST_CASE("corrupted skill cache entries do not throw") {
+  auto dir = tempDir();
+  write(dir / "skills.json", R"({"5": 3, "6": {"name": 7, "icon": null}, "abc": {}})");
+  CHECK_NOTHROW(SkillDb(dir, noHttp()));
+  SkillDb db(dir, noHttp());
+  CHECK(db.shortName(5) == "#5");
+}
+
+TEST_CASE("API entries with wrong field types are skipped without throwing") {
+  auto dir = tempDir();
+  HttpGet get = [](const std::string&) -> std::optional<std::string> {
+    return R"([{"id":5,"name":5,"icon":["x"]},{"id":6,"name":"Ok","icon":"https://render/6.png"}])";
+  };
+  SkillDb db(dir, get);
+  CHECK_NOTHROW(db.ensure({5, 6}));
+  CHECK(db.shortName(6) == "Ok");
+}

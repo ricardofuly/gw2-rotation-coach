@@ -10,6 +10,10 @@ namespace rc::plugin {
 void App::render() {
   const uint64_t now = timeGetTime();  // same clock as ArcDPS event times
   pollIdentity(now);
+  if (toggleRequested_.exchange(false)) {
+    settings_.visible = !settings_.visible;
+    saveSettingsNow();
+  }
   if (!settings_.visible) return;
 
   struct Item { uint32_t skill; void* tex; std::string name, key; };

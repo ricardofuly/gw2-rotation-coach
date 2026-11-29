@@ -1,5 +1,5 @@
 #pragma once
-#include <condition_variable>
+#include <atomic>
 #include <deque>
 #include <filesystem>
 #include <functional>
@@ -13,6 +13,7 @@
 #include "rotation_store.hpp"
 #include "settings.hpp"
 #include "skill_db.hpp"
+#include "worker.hpp"
 
 namespace rc::plugin {
 
@@ -25,21 +26,11 @@ inline std::string relUtf8(const std::filesystem::path& file, const std::filesys
 
 inline constexpr const char* kPublicBase = "https://gw2-rotation-coach.github.io/gw2-rotation-coach/";
 
-/// Runs blocking jobs (disk, HTTP) off the game's threads.
-class Worker {
- public:
-  Worker();
-  ~Worker();
-  void post(std::function<void()> job);
-
- private:
-  std::mutex m_;
-  std::condition_variable cv_;
-  std::deque<std::function<void()>> jobs_;
-  bool stop_ = false;
-  std::thread thread_;
-};
-
+/// Threads:
+///  - render thread: render(), renderOptions(); the only thread that reads or writes settings_.
+///  - ArcDPS callback thread: onCombat(); touches engine/adapter state under m_ and reads atomics only.
+///  - Nexus input thread: toggleVisible(); only sets an atomic request applied by render().
+///  - worker thread: disk/HTTP jobs; touches shared state only under m_ (never settings_).
 class App {
  public:
   explicit App(AddonAPI_t* api);
@@ -54,7 +45,7 @@ class App {
   void pollIdentity(uint64_t now);
   void refreshRotations();                         // posts to worker
   void activate(const StoredRotation& r);          // caller holds m_
-  void saveSettingsNow();
+  void saveSettingsNow();  // render thread (or after the worker stopped)
   void* icon(uint32_t skill);
   std::string slotLabel(uint32_t skill) const;
   std::string clipboardText() const;
@@ -62,7 +53,9 @@ class App {
   AddonAPI_t* api_;
   std::filesystem::path dir_;
   std::filesystem::path settingsFile_;
-  Settings settings_;
+  Settings settings_;  // render thread only
+  std::atomic<bool> toggleRequested_{false};
+  std::atomic<bool> debugEvents_{false};
   std::unique_ptr<SkillDb> skills_;
   std::unique_ptr<RotationStore> store_;
 
@@ -71,6 +64,8 @@ class App {
   std::unique_ptr<RotationEngine> engine_;
   std::vector<StoredRotation> available_;
   std::filesystem::path activeFile_;
+  std::string selectedRotation_;     // synced into settings_ by the render thread
+  rc::EngineConfig engineCfg_;       // copy of settings_.engine for engine rebuilds on the worker
   std::optional<SpecInfo> spec_;
   unsigned mapId_ = 0;
   bool inCombat_ = false;

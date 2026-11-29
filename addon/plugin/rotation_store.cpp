@@ -61,13 +61,19 @@ std::vector<StoredRotation> RotationStore::list() const {
   std::vector<StoredRotation> out;
   std::vector<std::string> errors;
   std::error_code ec;
-  for (auto it = fs::recursive_directory_iterator(dir_, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
-    if (!it->is_regular_file() || it->path().extension() != ".json" || it->path().filename() == "index.json") continue;
+  for (auto it = fs::recursive_directory_iterator(dir_, fs::directory_options::skip_permission_denied, ec);
+       !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+    std::error_code fec;
+    if (!it->is_regular_file(fec) || fec || it->path().extension() != ".json" || it->path().filename() == "index.json") continue;
     auto text = readText(it->path());
     if (!text) continue;
     auto r = parseRotation(*text);
     if (auto* rot = std::get_if<Rotation>(&r)) out.push_back({it->path(), std::move(*rot)});
-    else errors.push_back(fs::relative(it->path(), dir_).generic_string() + ": " + std::get<std::string>(r));
+    else {
+      std::error_code rec;
+      auto rel = fs::relative(it->path(), dir_, rec).generic_u8string();
+      errors.push_back(std::string(rel.begin(), rel.end()) + ": " + std::get<std::string>(r));
+    }
   }
   std::sort(out.begin(), out.end(), [](const auto& a, const auto& b) { return a.rotation.name < b.rotation.name; });
   std::lock_guard lock(mutex_);

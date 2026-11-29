@@ -1,4 +1,5 @@
 #pragma once
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 #include "core/cooldowns.hpp"
@@ -61,6 +62,7 @@ class RotationEngine {
   uint64_t lastDamageMs_ = 0;
   bool sawDamage_ = false;
   uint64_t target_ = 0;
+  std::unordered_map<uint64_t, uint64_t> lastHit_;  // foe → last time the player damaged it
 };
 
 }  // namespace rc

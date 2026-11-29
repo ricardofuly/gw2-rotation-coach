@@ -179,8 +179,8 @@ TEST_CASE("restarts opener on new target") {
   r.cast(1, 100);
   r.eng.onEvent(ev(EvKind::DamageToTarget, 200, 0, 0, 42));
   CHECK(r.at(300).queue[0] == 2);
-  r.eng.onEvent(ev(EvKind::DamageToTarget, 400, 0, 0, 77));
-  CHECK(r.at(500).queue[0] == 1);
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 2000, 0, 0, 77));  // 42 quiet for 1.8 s
+  CHECK(r.at(2100).queue[0] == 1);
 }
 
 TEST_CASE("combat exit and map change reset cleanly") {
@@ -209,4 +209,34 @@ TEST_CASE("priority deviation flashes briefly") {
   r.cast(6, 0);  // recommended was 5
   CHECK(r.at(100).recentDeviation);
   CHECK(r.at(100).mode == Mode::Priority);
+}
+
+TEST_CASE("alternating hits on two foes do not restart the opener") {
+  Rig r;
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 0, 0, 0, 42));
+  r.cast(1, 100);
+  for (uint64_t t = 200; t < 1400; t += 200) r.eng.onEvent(ev(EvKind::DamageToTarget, t, 0, 0, (t / 200) % 2 ? 77 : 42));
+  CHECK(r.at(1500).queue[0] == 2);
+}
+
+TEST_CASE("switching to a new foe after the old one went quiet restarts the opener") {
+  Rig r;
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 0, 0, 0, 42));
+  r.cast(1, 100);
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 1000, 0, 0, 42));
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 2600, 0, 0, 77));  // 42 silent for 1.6 s (< pause)
+  CHECK(r.at(2700).queue[0] == 1);
+}
+
+TEST_CASE("after a pause the first cast restarts the opener and counts as step one") {
+  Rig r;
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 1000, 0, 0, 42));
+  r.cast(1, 1000);
+  r.cast(2, 2000);
+  r.cast(1, 20000);  // back from downtime: cast arrives before its damage
+  r.eng.onEvent(ev(EvKind::DamageToTarget, 20100, 0, 0, 42));
+  auto rec = r.at(20200);
+  CHECK(rec.mode == Mode::Opener);
+  CHECK(rec.queue[0] == 2);
+  CHECK_FALSE(rec.recentDeviation);
 }

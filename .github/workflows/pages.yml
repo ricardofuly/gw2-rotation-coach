@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm test -- --run
       - run: npm run build
+      - run: npm run rotations:index  # deterministic; covers merges before the bot commits index.json
       - run: cp -r ../rotations dist/rotations
       - uses: actions/upload-pages-artifact@v3
         with:

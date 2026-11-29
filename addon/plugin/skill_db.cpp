@@ -11,6 +11,11 @@ using nlohmann::json;
 
 namespace rc::plugin {
 namespace {
+std::string strField(const json& o, const char* key) {
+  if (!o.is_object() || !o.contains(key) || !o.at(key).is_string()) return {};
+  return o.at(key).get<std::string>();
+}
+
 /// GW2 API slot ("Weapon_1", "Heal", "Profession_2"...) → settings slot key. Utility slots are ambiguous → empty.
 std::string mapSlot(const std::string& api) {
   if (api.rfind("Weapon_", 0) == 0) return "weapon" + api.substr(7);
@@ -37,10 +42,11 @@ void SkillDb::load() {
   if (!j.is_object()) return;
   std::lock_guard lock(mutex_);
   for (const auto& [key, v] : j.items()) {
+    if (!v.is_object()) continue;
     Info i;
-    i.name = v.value("name", "");
-    i.icon = v.value("icon", "");
-    i.slot = v.value("slot", "");
+    i.name = strField(v, "name");
+    i.icon = strField(v, "icon");
+    i.slot = strField(v, "slot");
     if (v.contains("rechargeMs") && v["rechargeMs"].is_number_unsigned()) i.rechargeMs = v["rechargeMs"].get<uint32_t>();
     try { skills_[static_cast<uint32_t>(std::stoul(key))] = i; } catch (...) {}
   }
@@ -78,14 +84,14 @@ void SkillDb::ensure(const std::unordered_set<uint32_t>& ids) {
     if (!arr.is_array()) continue;
     std::lock_guard lock(mutex_);
     for (const auto& s : arr) {
-      if (!s.contains("id") || !s["id"].is_number_unsigned()) continue;
+      if (!s.is_object() || !s.contains("id") || !s["id"].is_number_unsigned()) continue;
       Info info;
-      info.name = s.value("name", "");
-      info.icon = s.value("icon", "");
-      info.slot = mapSlot(s.value("slot", ""));
+      info.name = strField(s, "name");
+      info.icon = strField(s, "icon");
+      info.slot = mapSlot(strField(s, "slot"));
       if (s.contains("facts") && s["facts"].is_array())
         for (const auto& f : s["facts"])
-          if (f.value("type", "") == "Recharge" && f.contains("value") && f["value"].is_number())
+          if (strField(f, "type") == "Recharge" && f.contains("value") && f["value"].is_number())
             info.rechargeMs = static_cast<uint32_t>(f["value"].get<double>() * 1000.0);
       skills_[s["id"].get<uint32_t>()] = std::move(info);
       changed = true;
