@@ -1,0 +1,295 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Harbinger GS/Spear (test draft)",
+    "profession": "Necromancer",
+    "eliteSpec": 64,
+    "role": "power-dps",
+    "author": "Draft from Snow Crows benchmark log",
+    "source": "https://dps.report/wQ0g-20261111-142527_golem",
+    "gameBuild": 210232,
+    "updated": "2026-11-29"
+  },
+  "skills": {
+    "10546": {
+      "rechargeMs": 20000,
+      "slot": "utility2"
+    },
+    "10607": {
+      "rechargeMs": 20000,
+      "slot": "utility1"
+    },
+    "29740": {
+      "rechargeMs": 20000
+    },
+    "62530": {
+      "slot": "utility3"
+    },
+    "62539": {
+      "slot": "weapon4"
+    },
+    "62540": {
+      "slot": "profession1"
+    },
+    "62567": {
+      "slot": "profession1"
+    },
+    "62611": {
+      "slot": "weapon1"
+    },
+    "62621": {
+      "slot": "weapon2"
+    },
+    "62655": {
+      "rechargeMs": 48000
+    },
+    "62667": {
+      "rechargeMs": 20000
+    },
+    "62672": {
+      "slot": "weapon3"
+    }
+  },
+  "opener": [
+    {
+      "skill": 29855,
+      "note": "Pre-cast on Greatsword before the fight"
+    },
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 73007,
+      "note": "Swap to Spear"
+    },
+    {
+      "skill": 73013
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 73116,
+      "optional": true,
+      "note": "Isolate follow-up"
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 62567,
+      "note": "Enter shroud"
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 62563
+    },
+    {
+      "skill": 62539
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62563,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        }
+      ]
+    },
+    {
+      "skill": 62539,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        }
+      ]
+    },
+    {
+      "skill": 62672,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        }
+      ]
+    },
+    {
+      "skill": 62621,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        }
+      ]
+    },
+    {
+      "skill": 62540,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        },
+        {
+          "type": "sinceCast",
+          "skill": 62567,
+          "minMs": 12000
+        }
+      ],
+      "note": "Leave shroud"
+    },
+    {
+      "skill": 62611,
+      "when": [
+        {
+          "type": "lastOf",
+          "skills": [
+            62567,
+            62540
+          ],
+          "is": 62567
+        }
+      ],
+      "note": "Shroud auto-attack"
+    },
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 62530
+    },
+    {
+      "skill": 73007,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 2
+        }
+      ]
+    },
+    {
+      "skill": 73107,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 2
+        }
+      ]
+    },
+    {
+      "skill": 73013,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 2
+        }
+      ]
+    },
+    {
+      "skill": 73068,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 2
+        }
+      ]
+    },
+    {
+      "skill": 62567
+    },
+    {
+      "skill": 29740,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 1
+        }
+      ]
+    },
+    {
+      "skill": 29855,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 1
+        }
+      ]
+    },
+    {
+      "skill": 30860,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 1
+        }
+      ]
+    },
+    {
+      "skill": 30163,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 1
+        }
+      ]
+    },
+    {
+      "skill": 73012,
+      "when": [
+        {
+          "type": "weaponSet",
+          "set": 2
+        }
+      ],
+      "note": "Spear auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause"
+    ]
+  }
+}
