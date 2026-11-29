@@ -1,0 +1,24 @@
+{
+  "players": [
+    {
+      "name": "Bench.1234", "profession": "Weaver",
+      "rotation": [
+        { "id": 5492, "skills": [{ "castTime": 0, "duration": 0 }, { "castTime": 20000, "duration": 0 }] },
+        { "id": 45313, "skills": [{ "castTime": 500, "duration": 600 }, { "castTime": 12000, "duration": 600 }, { "castTime": 18000, "duration": 600 }] },
+        { "id": 5494, "skills": [{ "castTime": 2000, "duration": 0 }, { "castTime": 14000, "duration": 0 }] },
+        { "id": 39964, "skills": [{ "castTime": 3000, "duration": 500 }, { "castTime": 13000, "duration": 500 }, { "castTime": 15000, "duration": 500 }] },
+        { "id": 42271, "skills": [{ "castTime": 1000, "duration": 800 }, { "castTime": 16000, "duration": 800 }] },
+        { "id": -17, "skills": [{ "castTime": 1500, "duration": 0 }] },
+        { "id": 99999, "skills": [{ "castTime": 11000, "duration": 0 }] }
+      ]
+    },
+    { "name": "Healer.5678", "profession": "Druid" }
+  ],
+  "skillMap": {
+    "s5492": { "name": "Fire Attunement", "autoAttack": false },
+    "s45313": { "name": "Flame Uprising", "autoAttack": false },
+    "s5494": { "name": "Air Attunement", "autoAttack": false },
+    "s39964": { "name": "Searing Slash", "autoAttack": true },
+    "s42271": { "name": "Fire Skill 3", "autoAttack": false }
+  }
+}
