@@ -1,0 +1,17 @@
+#pragma once
+#include <unordered_map>
+#include "core/events.hpp"
+#include "core/rotation.hpp"
+
+struct FakeSkills : rc::SkillInfoProvider {
+  std::unordered_map<uint32_t, uint32_t> recharge;
+  std::optional<uint32_t> baseRechargeMs(uint32_t skill) const override {
+    auto it = recharge.find(skill);
+    if (it == recharge.end()) return std::nullopt;
+    return it->second;
+  }
+};
+
+inline rc::Event ev(rc::EvKind k, uint64_t t, uint32_t skill = 0, int32_t value = 0, uint64_t target = 0) {
+  return rc::Event{k, t, skill, value, target};
+}
