@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Example demo (not a benchmark)",
+    "profession": "Elementalist",
+    "eliteSpec": 56,
+    "role": "power-dps",
+    "author": "GW2 Rotation Coach",
+    "updated": "2026-11-29"
+  },
+  "skills": {
+    "5492": { "label": "Fire" },
+    "5494": { "label": "Air" }
+  },
+  "opener": [
+    { "skill": 5492, "note": "Start in Fire" },
+    { "skill": 45313 },
+    { "skill": 42271 },
+    { "skill": 5494 },
+    { "skill": 44998 },
+    { "skill": 46295, "optional": true }
+  ],
+  "priority": [
+    { "skill": 5492, "when": [{ "type": "lastOf", "skills": [5492, 5493, 5494, 5495], "is": 5494 }] },
+    { "skill": 5494, "when": [{ "type": "lastOf", "skills": [5492, 5493, 5494, 5495], "is": 5492 }] },
+    { "skill": 45313, "when": [{ "type": "lastOf", "skills": [5492, 5493, 5494, 5495], "is": 5492 }] },
+    { "skill": 44998, "when": [{ "type": "lastOf", "skills": [5492, 5493, 5494, 5495], "is": 5494 }] },
+    { "skill": 39964, "note": "Auto-attack" }
+  ],
+  "phaseRules": { "pauseAfterMs": 3000, "restartOpenerOn": ["afterPause", "newTarget"] }
+}
