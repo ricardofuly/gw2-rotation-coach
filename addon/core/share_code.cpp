@@ -30,7 +30,7 @@ std::optional<std::string> base64UrlDecode(std::string_view s) {
   return out;
 }
 
-Result<Rotation> decodeShareCode(std::string_view code) {
+Result<JsonText> shareCodeToJson(std::string_view code) {
   std::string clean;
   clean.reserve(code.size());
   for (char c : code)
@@ -45,7 +45,13 @@ Result<Rotation> decodeShareCode(std::string_view code) {
   if (!raw) return std::string("Share code is corrupted or incomplete.");
   std::string json(static_cast<const char*>(raw), outLen);
   mz_free(raw);
-  return parseRotation(json);
+  return JsonText{std::move(json)};
+}
+
+Result<Rotation> decodeShareCode(std::string_view code) {
+  auto json = shareCodeToJson(code);
+  if (auto* err = std::get_if<std::string>(&json)) return *err;
+  return parseRotation(std::get<JsonText>(json).text);
 }
 
 }  // namespace rc
