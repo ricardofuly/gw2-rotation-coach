@@ -14,7 +14,7 @@ export function validateRotation(data: unknown): ValidationResult {
       return { ok: false, errors: [`Rotation was made with a newer version (formatVersion ${v}).`] };
     }
   }
-  if (check(data)) return { ok: true, rotation: data as Rotation };
+  if (check(data)) return { ok: true, rotation: data as unknown as Rotation };
   const errors = (check.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message ?? "is invalid"}`);
   return { ok: false, errors: errors.length ? errors : ["Invalid rotation."] };
 }
