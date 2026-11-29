@@ -1,15 +1,28 @@
 #include <windows.h>
-#include "nexus/Nexus.h"
+
+#include <memory>
+#include "app.hpp"
 #include "imgui.h"
+#include "nexus/Nexus.h"
 
 namespace {
 AddonAPI_t* gApi = nullptr;
 AddonDefinition_t gDef{};
+std::unique_ptr<rc::plugin::App> gApp;
+constexpr const char* kToggleBind = "KB_ROTATIONCOACH_TOGGLE";
+constexpr const char* kCombatEvent = "EV_ARCDPS_COMBATEVENT_LOCAL_RAW";
 
+void OnCombat(void* args) {
+  if (gApp) gApp->onCombat(static_cast<const rc::plugin::EvCombatData*>(args));
+}
 void Render() {
-  ImGui::Begin("Rotation Coach");
-  ImGui::TextUnformatted("Rotation Coach loaded");
-  ImGui::End();
+  if (gApp) gApp->render();
+}
+void RenderOptions() {
+  if (gApp) gApp->renderOptions();
+}
+void OnToggle(const char*, bool isRelease) {
+  if (gApp && !isRelease) gApp->toggleVisible();
 }
 
 void Load(AddonAPI_t* api) {
@@ -17,11 +30,21 @@ void Load(AddonAPI_t* api) {
   ImGui::SetCurrentContext(static_cast<ImGuiContext*>(api->ImguiContext));
   ImGui::SetAllocatorFunctions(reinterpret_cast<void* (*)(size_t, void*)>(api->ImguiMalloc),
                                reinterpret_cast<void (*)(void*, void*)>(api->ImguiFree));
+  gApp = std::make_unique<rc::plugin::App>(api);
+  api->Events_Subscribe(kCombatEvent, OnCombat);
   api->GUI_Register(RT_Render, Render);
+  api->GUI_Register(RT_OptionsRender, RenderOptions);
+  api->InputBinds_RegisterWithString(kToggleBind, OnToggle, "(null)");
 }
 
 void Unload() {
-  if (gApi) gApi->GUI_Deregister(Render);
+  if (gApi) {
+    gApi->Events_Unsubscribe(kCombatEvent, OnCombat);
+    gApi->GUI_Deregister(Render);
+    gApi->GUI_Deregister(RenderOptions);
+    gApi->InputBinds_Deregister(kToggleBind);
+  }
+  gApp.reset();  // joins the worker thread and saves settings
   gApi = nullptr;
 }
 }  // namespace

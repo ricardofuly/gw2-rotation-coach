@@ -10,6 +10,17 @@ namespace fs = std::filesystem;
 using nlohmann::json;
 
 namespace rc::plugin {
+namespace {
+/// GW2 API slot ("Weapon_1", "Heal", "Profession_2"...) → settings slot key. Utility slots are ambiguous → empty.
+std::string mapSlot(const std::string& api) {
+  if (api.rfind("Weapon_", 0) == 0) return "weapon" + api.substr(7);
+  if (api.rfind("Profession_", 0) == 0) return "profession" + api.substr(11);
+  if (api == "Heal") return "heal";
+  if (api == "Elite") return "elite";
+  return {};
+}
+}  // namespace
+
 
 SkillDb::SkillDb(fs::path cacheDir, HttpGet get) : file_(cacheDir / "skills.json"), get_(std::move(get)) {
   std::error_code ec;
@@ -29,6 +40,7 @@ void SkillDb::load() {
     Info i;
     i.name = v.value("name", "");
     i.icon = v.value("icon", "");
+    i.slot = v.value("slot", "");
     if (v.contains("rechargeMs") && v["rechargeMs"].is_number_unsigned()) i.rechargeMs = v["rechargeMs"].get<uint32_t>();
     try { skills_[static_cast<uint32_t>(std::stoul(key))] = i; } catch (...) {}
   }
@@ -39,7 +51,7 @@ void SkillDb::save() const {
   {
     std::lock_guard lock(mutex_);
     for (const auto& [id, i] : skills_) {
-      json v = {{"name", i.name}, {"icon", i.icon}};
+      json v = {{"name", i.name}, {"icon", i.icon}, {"slot", i.slot}};
       if (i.rechargeMs) v["rechargeMs"] = *i.rechargeMs;
       j[std::to_string(id)] = v;
     }
@@ -70,6 +82,7 @@ void SkillDb::ensure(const std::unordered_set<uint32_t>& ids) {
       Info info;
       info.name = s.value("name", "");
       info.icon = s.value("icon", "");
+      info.slot = mapSlot(s.value("slot", ""));
       if (s.contains("facts") && s["facts"].is_array())
         for (const auto& f : s["facts"])
           if (f.value("type", "") == "Recharge" && f.contains("value") && f["value"].is_number())
@@ -100,4 +113,12 @@ std::string SkillDb::shortName(uint32_t skill) const {
   return it->second.name;
 }
 
+}  // namespace rc::plugin
+
+namespace rc::plugin {
+std::string SkillDb::slot(uint32_t skill) const {
+  std::lock_guard lock(mutex_);
+  auto it = skills_.find(skill);
+  return it == skills_.end() ? std::string() : it->second.slot;
+}
 }  // namespace rc::plugin

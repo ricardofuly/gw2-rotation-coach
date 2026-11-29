@@ -132,7 +132,7 @@ TEST_CASE("SkillDb fetches only missing ids and uses cache when HTTP fails") {
   std::vector<std::string> calls;
   HttpGet get = [&](const std::string& url) -> std::optional<std::string> {
     calls.push_back(url);
-    return R"([{"id":5,"name":"Flame Uprising","icon":"https://render/5.png","facts":[{"type":"Recharge","value":8}]},
+    return R"([{"id":5,"name":"Flame Uprising","icon":"https://render/5.png","slot":"Weapon_2","facts":[{"type":"Recharge","value":8}]},
                {"id":7,"name":"Searing Slash","icon":"https://render/7.png"}])";
   };
   {
@@ -144,6 +144,8 @@ TEST_CASE("SkillDb fetches only missing ids and uses cache when HTTP fails") {
     CHECK_FALSE(db.baseRechargeMs(7).has_value());
     CHECK(db.iconUrl(5) == "https://render/5.png");
     CHECK(db.shortName(7) == "Searing Slash");
+    CHECK(db.slot(5) == "weapon2");
+    CHECK(db.slot(7).empty());
     db.ensure({5});
     CHECK(calls.size() == 1);  // nothing missing
   }

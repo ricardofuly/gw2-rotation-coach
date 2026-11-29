@@ -1,0 +1,162 @@
+#include <cstring>
+
+#include "app.hpp"
+#include "i18n.hpp"
+#include "imgui.h"
+
+namespace fs = std::filesystem;
+
+namespace rc::plugin {
+
+void App::renderOptions() {
+  bool dirty = false;
+  ImGui::TextWrapped("%s", tr("requiresArc"));
+  ImGui::Separator();
+
+  // --- Rotation ---
+  ImGui::Text("%s", tr("rotation"));
+  {
+    std::lock_guard lock(m_);
+    if (!spec_) {
+      ImGui::TextDisabled("%s", tr("specUnknown"));
+    } else if (available_.empty()) {
+      ImGui::TextWrapped("%s", tr("noRotation"));
+    } else {
+      std::string current = "-";
+      for (const auto& r : available_)
+        if (r.file == activeFile_) current = r.rotation.name;
+      if (ImGui::BeginCombo("##rotation", current.c_str())) {
+        for (size_t i = 0; i < available_.size(); ++i) {
+          bool selected = available_[i].file == activeFile_;
+          std::string label = available_[i].rotation.name + "##" + std::to_string(i);
+          if (ImGui::Selectable(label.c_str(), selected)) {
+            activate(available_[i]);
+            dirty = true;
+          }
+        }
+        ImGui::EndCombo();
+      }
+    }
+    if (busy_) ImGui::TextDisabled("%s", tr("updating"));
+    if (!status_.empty()) ImGui::TextWrapped("%s", status_.c_str());
+  }
+
+  if (ImGui::Button(tr("importClipboard"))) {
+    std::string text = clipboardText();
+    {
+      std::lock_guard lock(m_);
+      busy_ = true;
+    }
+    worker_.post([this, text] {
+      auto r = store_->importCode(text);
+      {
+        std::lock_guard lock(m_);
+        busy_ = false;
+        if (auto* s = std::get_if<StoredRotation>(&r)) {
+          status_ = tr("imported");
+          settings_.selectedRotation = relUtf8(s->file, store_->dir());
+        } else {
+          status_ = std::get<std::string>(r);
+        }
+      }
+      refreshRotations();
+    });
+  }
+  ImGui::SameLine();
+  if (ImGui::Button(tr("updateCommunity"))) {
+    {
+      std::lock_guard lock(m_);
+      busy_ = true;
+    }
+    worker_.post([this] {
+      auto rep = store_->updateFromIndex(kPublicBase);
+      {
+        std::lock_guard lock(m_);
+        busy_ = false;
+        if (!rep.error.empty()) {
+          status_ = rep.error;
+        } else {
+          char buf[160];
+          std::snprintf(buf, sizeof buf, tr("updateResult"), rep.added, rep.updated, rep.failed);
+          status_ = buf;
+        }
+      }
+      refreshRotations();
+    });
+  }
+  if (auto errs = store_->lastErrors(); !errs.empty()) {
+    ImGui::TextColored(ImVec4(1, 0.55f, 0.5f, 1), "%s", tr("invalidFiles"));
+    for (const auto& e : errs) ImGui::BulletText("%s", e.c_str());
+  }
+
+  // --- Display ---
+  ImGui::Separator();
+  ImGui::Text("%s", tr("display"));
+  dirty |= ImGui::Checkbox(tr("showQueue"), &settings_.visible);
+  dirty |= ImGui::SliderFloat(tr("scale"), &settings_.scale, 0.5f, 3.0f, "%.2f");
+  dirty |= ImGui::SliderFloat(tr("opacity"), &settings_.opacity, 0.1f, 1.0f, "%.2f");
+  dirty |= ImGui::Checkbox(tr("hideOutOfCombat"), &settings_.hideOutOfCombat);
+  dirty |= ImGui::Checkbox(tr("locked"), &settings_.locked);
+  dirty |= ImGui::Checkbox(tr("sound"), &settings_.soundOnDeviation);
+
+  // --- Key labels ---
+  if (ImGui::CollapsingHeader(tr("keys"))) {
+    ImGui::TextWrapped("%s", tr("keysHint"));
+    for (auto& [slot, label] : settings_.slotLabels) {
+      char buf[16];
+      std::strncpy(buf, label.c_str(), sizeof buf - 1);
+      buf[sizeof buf - 1] = 0;
+      ImGui::SetNextItemWidth(80);
+      if (ImGui::InputText(slot.c_str(), buf, sizeof buf)) {
+        label = buf;
+        dirty = true;
+      }
+    }
+  }
+
+  // --- Engine ---
+  if (ImGui::CollapsingHeader(tr("engine"))) {
+    auto& e = settings_.engine;
+    int skip = static_cast<int>(e.openerSkipWindow), maxDev = static_cast<int>(e.maxDeviations);
+    int preview = static_cast<int>(e.previewLength), flash = static_cast<int>(e.deviationFlashMs);
+    float alac = static_cast<float>(e.alacrityRate);
+    bool changed = false;
+    changed |= ImGui::SliderInt(tr("skipWindow"), &skip, 0, 10);
+    changed |= ImGui::SliderInt(tr("maxDeviations"), &maxDev, 1, 20);
+    changed |= ImGui::SliderInt(tr("previewLength"), &preview, 1, 8);
+    changed |= ImGui::SliderInt(tr("flashMs"), &flash, 0, 3000);
+    changed |= ImGui::SliderFloat(tr("alacrityRate"), &alac, 0.0f, 1.0f, "%.2f");
+    if (changed) {
+      e.openerSkipWindow = static_cast<uint32_t>(skip);
+      e.maxDeviations = static_cast<uint32_t>(maxDev);
+      e.previewLength = static_cast<uint32_t>(preview);
+      e.deviationFlashMs = static_cast<uint32_t>(flash);
+      e.alacrityRate = alac;
+      dirty = true;
+      refreshRotations();  // rebuild the engine with the new settings
+    }
+  }
+
+  // --- Language ---
+  ImGui::Separator();
+  int lang = settings_.language == "pt-BR" ? 1 : 0;
+  const char* langs[] = {"English", "Português (BR)"};
+  if (ImGui::Combo(tr("language"), &lang, langs, 2)) {
+    settings_.language = lang == 1 ? "pt-BR" : "en";
+    setLanguage(settings_.language);
+    dirty = true;
+  }
+
+  // --- Debug ---
+  dirty |= ImGui::Checkbox(tr("debugEvents"), &settings_.debugEvents);
+  if (settings_.debugEvents) {
+    std::lock_guard lock(m_);
+    ImGui::BeginChild("##rcdebug", ImVec2(0, 200), true);
+    for (const auto& line : debug_) ImGui::TextUnformatted(line.c_str());
+    ImGui::EndChild();
+  }
+
+  if (dirty) saveSettingsNow();
+}
+
+}  // namespace rc::plugin
