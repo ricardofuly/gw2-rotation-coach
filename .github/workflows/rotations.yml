@@ -1,0 +1,40 @@
+name: Rotations
+
+on:
+  pull_request:
+    paths: ["rotations/**", "schema/**", "web/scripts/**", "web/src/model/**"]
+  push:
+    branches: [main]
+    paths: ["rotations/**", "schema/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run rotations:check
+        working-directory: web
+      - name: Regenerate index
+        if: github.event_name == 'push'
+        working-directory: web
+        run: npm run rotations:index
+      - name: Commit index if changed
+        if: github.event_name == 'push'
+        run: |
+          if ! git diff --quiet rotations/index.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add rotations/index.json
+            git commit -m "chore: regenerate rotations index"
+            git push
+          fi

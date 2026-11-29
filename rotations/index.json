@@ -1,0 +1,14 @@
+{
+  "generated": "2026-11-29",
+  "rotations": [
+    {
+      "path": "elementalist/weaver/example-demo-weaver.json",
+      "name": "Example demo (not a benchmark)",
+      "profession": "Elementalist",
+      "eliteSpec": 56,
+      "role": "power-dps",
+      "author": "GW2 Rotation Coach",
+      "updated": "2026-11-29"
+    }
+  ]
+}
