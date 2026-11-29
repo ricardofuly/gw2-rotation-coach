@@ -26,15 +26,20 @@ add_library(rc_core STATIC ${CORE_SRC})
 target_include_directories(rc_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(rc_core PUBLIC nlohmann_json::nlohmann_json PRIVATE miniz)
 
+# ---- plugin sources that are pure logic, also compiled into the tests ----
+set(PLUGIN_TESTABLE_SRC
+  plugin/arc_adapter.cpp plugin/mumble_spec.cpp)
+
 # ---- tests ----
 file(GLOB TEST_SRC CONFIGURE_DEPENDS tests/*.cpp)
-add_executable(rc_tests ${TEST_SRC})
+add_executable(rc_tests ${TEST_SRC} ${PLUGIN_TESTABLE_SRC})
 target_link_libraries(rc_tests PRIVATE rc_core doctest::doctest)
 if(MSVC)
   target_compile_options(rc_tests PRIVATE /wd5285)  # doctest specializes std::tuple
 endif()
 target_compile_definitions(rc_tests PRIVATE RC_TESTDATA="${CMAKE_CURRENT_SOURCE_DIR}/../schema/testdata")
 target_include_directories(rc_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party ${CMAKE_CURRENT_SOURCE_DIR}/plugin)
+target_compile_definitions(rc_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 
 # ---- plugin DLL ----
 if(WIN32)
@@ -50,6 +55,4 @@ if(WIN32)
   target_compile_definitions(RotationCoach PRIVATE
     RC_VERSION_MAJOR=${PROJECT_VERSION_MAJOR} RC_VERSION_MINOR=${PROJECT_VERSION_MINOR}
     RC_VERSION_PATCH=${PROJECT_VERSION_PATCH} WIN32_LEAN_AND_MEAN NOMINMAX)
-  # plugin translation units that are pure logic are also compiled into the tests
-  target_sources(rc_tests PRIVATE ${PLUGIN_TESTABLE_SRC})
 endif()
