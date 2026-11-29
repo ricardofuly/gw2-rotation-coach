@@ -1,0 +1,33 @@
+name: Addon
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["addon/**", "schema/**", ".github/workflows/addon.yml"]
+  pull_request:
+    paths: ["addon/**", "schema/**", ".github/workflows/addon.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: addon
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset ci
+      - run: cmake --build --preset ci
+      - run: ./out/build/Release/rc_tests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RotationCoach
+          path: addon/out/build/Release/RotationCoach.dll
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: addon/out/build/Release/RotationCoach.dll
