@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Druid (Dagger & Torch / Axe & Dagger)",
+    "profession": "Ranger",
+    "eliteSpec": 5,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Rrzv-20260717-142232_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204132
+  },
+  "skills": {
+    "12478": {
+      "rechargeMs": 8961
+    },
+    "12480": {
+      "rechargeMs": 5398
+    },
+    "12490": {
+      "rechargeMs": 8963
+    },
+    "12496": {
+      "rechargeMs": 16613
+    },
+    "12498": {
+      "rechargeMs": 16357
+    },
+    "12504": {
+      "rechargeMs": 18718
+    },
+    "12537": {
+      "rechargeMs": 24076
+    },
+    "12580": {
+      "rechargeMs": 49640
+    },
+    "43536": {
+      "rechargeMs": 5120
+    },
+    "46123": {
+      "rechargeMs": 8715
+    }
+  },
+  "opener": [
+    {
+      "skill": 46123
+    },
+    {
+      "skill": 12537
+    },
+    {
+      "skill": 12504
+    },
+    {
+      "skill": 12635
+    },
+    {
+      "skill": 43536
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 12478
+    },
+    {
+      "skill": 12490
+    },
+    {
+      "skill": 12477
+    },
+    {
+      "skill": 12498
+    },
+    {
+      "skill": 12580
+    },
+    {
+      "skill": 12477
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 31869
+    }
+  ],
+  "priority": [
+    {
+      "skill": 12580
+    },
+    {
+      "skill": 12537
+    },
+    {
+      "skill": 12504
+    },
+    {
+      "skill": 12496
+    },
+    {
+      "skill": 12498
+    },
+    {
+      "skill": 31869
+    },
+    {
+      "skill": 12490
+    },
+    {
+      "skill": 12478
+    },
+    {
+      "skill": 46123
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 43536
+    },
+    {
+      "skill": 12635
+    },
+    {
+      "skill": 12477
+    },
+    {
+      "skill": 45426,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 12466,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

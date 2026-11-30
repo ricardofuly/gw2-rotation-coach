@@ -1,0 +1,160 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Berserker (Longbow / Sword & Torch)",
+    "profession": "Warrior",
+    "eliteSpec": 18,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/qm2Q-20261120-210054_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "14519": {
+      "rechargeMs": 2838
+    },
+    "29613": {
+      "rechargeMs": 13198
+    },
+    "29845": {
+      "rechargeMs": 10568
+    },
+    "29923": {
+      "rechargeMs": 638
+    },
+    "30074": {
+      "rechargeMs": 12522
+    },
+    "30189": {
+      "rechargeMs": 16436
+    },
+    "30258": {
+      "rechargeMs": 8078
+    },
+    "30682": {
+      "rechargeMs": 1958
+    },
+    "80247": {
+      "rechargeMs": 10558
+    }
+  },
+  "opener": [
+    {
+      "skill": 30343
+    },
+    {
+      "skill": 14504
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 30435
+    },
+    {
+      "skill": 29923
+    },
+    {
+      "skill": 30189
+    },
+    {
+      "skill": 29923
+    },
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 14366
+    },
+    {
+      "skill": 29845
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 30682
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 29923
+    },
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 30074
+    },
+    {
+      "skill": 14381
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14504
+    },
+    {
+      "skill": 29940
+    },
+    {
+      "skill": 30343
+    },
+    {
+      "skill": 30189
+    },
+    {
+      "skill": 29613
+    },
+    {
+      "skill": 30074
+    },
+    {
+      "skill": 29845
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 14366
+    },
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 30682
+    },
+    {
+      "skill": 14381
+    },
+    {
+      "skill": 29923
+    },
+    {
+      "skill": 14505
+    },
+    {
+      "skill": 14364,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14431,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

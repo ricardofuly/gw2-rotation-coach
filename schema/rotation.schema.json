@@ -4,110 +4,307 @@
   "title": "GW2 Rotation Coach rotation",
   "type": "object",
   "additionalProperties": false,
-  "required": ["formatVersion", "meta", "opener", "priority", "phaseRules"],
+  "required": [
+    "formatVersion",
+    "meta",
+    "opener",
+    "priority",
+    "phaseRules"
+  ],
   "properties": {
-    "formatVersion": { "const": 1 },
+    "formatVersion": {
+      "const": 1
+    },
     "meta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "profession", "eliteSpec", "role", "author", "updated"],
+      "required": [
+        "name",
+        "profession",
+        "eliteSpec",
+        "role",
+        "author",
+        "updated"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "profession": {
-          "enum": ["Guardian", "Warrior", "Engineer", "Ranger", "Thief", "Elementalist", "Mesmer", "Necromancer", "Revenant"]
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
         },
-        "eliteSpec": { "type": ["integer", "null"], "minimum": 1 },
-        "role": { "enum": ["power-dps", "condi-dps", "quick-dps", "alac-dps", "heal-quick", "heal-alac"] },
-        "author": { "type": "string", "maxLength": 120 },
-        "source": { "type": "string", "maxLength": 500 },
-        "gameBuild": { "type": "integer", "minimum": 0 },
-        "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        "profession": {
+          "enum": [
+            "Guardian",
+            "Warrior",
+            "Engineer",
+            "Ranger",
+            "Thief",
+            "Elementalist",
+            "Mesmer",
+            "Necromancer",
+            "Revenant"
+          ]
+        },
+        "eliteSpec": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "role": {
+          "enum": [
+            "power-dps",
+            "condi-dps",
+            "quick-dps",
+            "alac-dps",
+            "heal-quick",
+            "heal-alac"
+          ]
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "gameBuild": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "buildCode": {
+          "type": "string",
+          "maxLength": 400,
+          "pattern": "^\\[&[A-Za-z0-9+/=]+\\]$",
+          "description": "GW2 build template chat code, e.g. [&DQg...]"
+        }
       }
     },
     "skills": {
       "type": "object",
-      "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*$"
+      },
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "rechargeMs": { "type": "integer", "minimum": 0 },
-          "slot": { "$ref": "#/$defs/slot" },
-          "label": { "type": "string", "maxLength": 40 }
+          "rechargeMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slot": {
+            "$ref": "#/$defs/slot"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          }
         }
       }
     },
-    "opener": { "type": "array", "items": { "$ref": "#/$defs/step" } },
-    "priority": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+    "opener": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "priority": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
     "phaseRules": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pauseAfterMs", "restartOpenerOn"],
+      "required": [
+        "pauseAfterMs",
+        "restartOpenerOn"
+      ],
       "properties": {
-        "pauseAfterMs": { "type": "integer", "minimum": 0 },
+        "pauseAfterMs": {
+          "type": "integer",
+          "minimum": 0
+        },
         "restartOpenerOn": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["newTarget", "afterPause", "exitCombat"] }
+          "items": {
+            "enum": [
+              "newTarget",
+              "afterPause",
+              "exitCombat"
+            ]
+          }
         }
       }
     }
   },
   "$defs": {
-    "skillId": { "type": "integer", "minimum": 1 },
+    "skillId": {
+      "type": "integer",
+      "minimum": 1
+    },
     "slot": {
-      "enum": ["weapon1", "weapon2", "weapon3", "weapon4", "weapon5", "heal", "utility1", "utility2", "utility3", "elite",
-               "profession1", "profession2", "profession3", "profession4", "profession5"]
+      "enum": [
+        "weapon1",
+        "weapon2",
+        "weapon3",
+        "weapon4",
+        "weapon5",
+        "heal",
+        "utility1",
+        "utility2",
+        "utility3",
+        "elite",
+        "profession1",
+        "profession2",
+        "profession3",
+        "profession4",
+        "profession5"
+      ]
     },
     "step": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["skill"],
+      "required": [
+        "skill"
+      ],
       "properties": {
-        "skill": { "$ref": "#/$defs/skillId" },
-        "note": { "type": "string", "maxLength": 200 },
-        "optional": { "type": "boolean" }
+        "skill": {
+          "$ref": "#/$defs/skillId"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "optional": {
+          "type": "boolean"
+        }
       }
     },
     "rule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["skill"],
+      "required": [
+        "skill"
+      ],
       "properties": {
-        "skill": { "$ref": "#/$defs/skillId" },
-        "when": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
-        "note": { "type": "string", "maxLength": 200 }
+        "skill": {
+          "$ref": "#/$defs/skillId"
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
       }
     },
     "condition": {
       "oneOf": [
         {
-          "type": "object", "additionalProperties": false, "required": ["type", "set"],
-          "properties": { "type": { "const": "weaponSet" }, "set": { "enum": [1, 2] } }
-        },
-        {
-          "type": "object", "additionalProperties": false, "required": ["type", "buff", "op"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "set"
+          ],
           "properties": {
-            "type": { "const": "buff" },
-            "buff": { "$ref": "#/$defs/skillId" },
-            "op": { "enum": ["present", "absent", ">=", "<="] },
-            "stacks": { "type": "integer", "minimum": 0 }
+            "type": {
+              "const": "weaponSet"
+            },
+            "set": {
+              "enum": [
+                1,
+                2
+              ]
+            }
           }
         },
         {
-          "type": "object", "additionalProperties": false, "required": ["type", "skills", "is"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "buff",
+            "op"
+          ],
           "properties": {
-            "type": { "const": "lastOf" },
-            "skills": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/skillId" } },
-            "is": { "$ref": "#/$defs/skillId" }
+            "type": {
+              "const": "buff"
+            },
+            "buff": {
+              "$ref": "#/$defs/skillId"
+            },
+            "op": {
+              "enum": [
+                "present",
+                "absent",
+                ">=",
+                "<="
+              ]
+            },
+            "stacks": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         },
         {
-          "type": "object", "additionalProperties": false, "required": ["type", "skill", "minMs"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "skills",
+            "is"
+          ],
           "properties": {
-            "type": { "const": "sinceCast" },
-            "skill": { "$ref": "#/$defs/skillId" },
-            "minMs": { "type": "integer", "minimum": 0 }
+            "type": {
+              "const": "lastOf"
+            },
+            "skills": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/skillId"
+              }
+            },
+            "is": {
+              "$ref": "#/$defs/skillId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "skill",
+            "minMs"
+          ],
+          "properties": {
+            "type": {
+              "const": "sinceCast"
+            },
+            "skill": {
+              "$ref": "#/$defs/skillId"
+            },
+            "minMs": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         }
       ]

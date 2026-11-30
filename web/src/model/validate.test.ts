@@ -28,3 +28,14 @@ describe("validateRotation", () => {
     expect(validateRotation(d).ok).toBe(false);
   });
 });
+
+describe("buildCode", () => {
+  it("accepts a GW2 build template chat code", () => {
+    const d = clone(); d.meta.buildCode = "[&DQgnNi0VKh4mDwAAhQAAAKYBAAA=]";
+    expect(validateRotation(d).ok).toBe(true);
+  });
+  it("rejects text that is not a chat code", () => {
+    const d = clone(); d.meta.buildCode = "my build";
+    expect(validateRotation(d).ok).toBe(false);
+  });
+});

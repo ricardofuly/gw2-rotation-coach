@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Daredevil (Dagger & Dagger / Axe & Pistol)",
+    "profession": "Thief",
+    "eliteSpec": 7,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://www.dps.report/IU15-20260415-060409_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "30369": {
+      "rechargeMs": 13555
+    },
+    "30868": {
+      "rechargeMs": 13557
+    }
+  },
+  "opener": [
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 30868
+    },
+    {
+      "skill": 30369
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 13004
+    },
+    {
+      "skill": 16432
+    }
+  ],
+  "priority": [
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 30868
+    },
+    {
+      "skill": 30369
+    },
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 13004,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

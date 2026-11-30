@@ -4,6 +4,17 @@ Each rotation is one JSON file at `rotations/<profession>/<elite-spec>/<name>.js
 [`schema/rotation.schema.json`](../schema/rotation.schema.json). Use lowercase folder names
 (`elementalist/weaver/`); core specs use `core/` as the spec folder.
 
+## Benchmark drafts
+
+Most files here start as **benchmark drafts**: `npm --prefix web run benchmarks` reads `sources.json` (public golem
+benchmark logs published by [Snow Crows](https://snowcrows.com/benchmarks)) and generates a draft per build with the
+same importer the editor uses. Drafts have the opener and a priority guess, but no conditions (shroud, attunements,
+weapon sets) and no build code. Existing files are never overwritten, so reviewed rotations are safe; `--force`
+regenerates everything. Credit for the benchmarks goes to Snow Crows; the logs are linked in each file's `meta.source`.
+
+Improving a draft (conditions, notes, `meta.buildCode` with the build template chat code `[&D...]`) and changing
+`meta.author` to your name is the most useful contribution.
+
 ## Contributing (EN)
 
 1. Build or adjust the rotation in the web editor (you can start from a dps.report benchmark log).

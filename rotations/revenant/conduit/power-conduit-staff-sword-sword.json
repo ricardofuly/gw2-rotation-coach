@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Conduit (Staff / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 79,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/OJcO-20261110-150018_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210144
+  },
+  "skills": {
+    "29233": {
+      "rechargeMs": 4396
+    },
+    "77371": {
+      "rechargeMs": 16080
+    },
+    "78845": {
+      "rechargeMs": 7438
+    }
+  },
+  "opener": [
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 77371
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 76610
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 77141
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 78845
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77371
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 77141
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 76610
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

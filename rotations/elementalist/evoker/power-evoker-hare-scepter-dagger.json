@@ -1,0 +1,209 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Evoker (Hare - Scepter & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 80,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/R5M5-20260414-134009_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "5529": {
+      "rechargeMs": 6516
+    },
+    "5557": {
+      "rechargeMs": 13485
+    },
+    "5561": {
+      "rechargeMs": 3319
+    },
+    "5690": {
+      "rechargeMs": 13600
+    },
+    "5691": {
+      "rechargeMs": 10241
+    },
+    "5692": {
+      "rechargeMs": 5004
+    },
+    "5696": {
+      "rechargeMs": 13601
+    },
+    "76711": {
+      "rechargeMs": 15397
+    }
+  },
+  "opener": [
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 77089
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5696
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5692
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76841
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 5696
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5695
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 77089
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5526,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5693,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

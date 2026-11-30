@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Antiquary (Rifle)",
+    "profession": "Thief",
+    "eliteSpec": 77,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/cEt0-20261125-143108_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210914
+  },
+  "skills": {
+    "13046": {
+      "rechargeMs": 5438
+    },
+    "76725": {
+      "rechargeMs": 1078
+    },
+    "77230": {
+      "rechargeMs": 12120
+    },
+    "77255": {
+      "rechargeMs": 41682
+    },
+    "77397": {
+      "rechargeMs": 20674
+    }
+  },
+  "opener": [
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77230
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 77230
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 76582
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Mirage (Dune Cloak - Staff / Axe & Torch)",
+    "profession": "Mesmer",
+    "eliteSpec": 59,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/DrML-20260717-172325_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204132
+  },
+  "skills": {
+    "10169": {
+      "rechargeMs": 18362
+    },
+    "10189": {
+      "rechargeMs": 4675
+    },
+    "10190": {
+      "rechargeMs": 11641
+    },
+    "10191": {
+      "rechargeMs": 7801
+    },
+    "10192": {
+      "rechargeMs": 34036
+    },
+    "10216": {
+      "rechargeMs": 10481
+    },
+    "10287": {
+      "rechargeMs": 28208
+    },
+    "10310": {
+      "rechargeMs": 6478
+    },
+    "21750": {
+      "rechargeMs": 24997
+    }
+  },
+  "opener": [
+    {
+      "skill": 10169
+    },
+    {
+      "skill": 45449
+    },
+    {
+      "skill": 45243
+    },
+    {
+      "skill": 45449
+    },
+    {
+      "skill": 10190
+    },
+    {
+      "skill": 10287
+    },
+    {
+      "skill": 10285
+    },
+    {
+      "skill": 10189
+    },
+    {
+      "skill": 45243
+    },
+    {
+      "skill": 10191
+    },
+    {
+      "skill": 41065
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 10189
+    },
+    {
+      "skill": 45243
+    },
+    {
+      "skill": 10192
+    }
+  ],
+  "priority": [
+    {
+      "skill": 10192
+    },
+    {
+      "skill": 10287
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 10285
+    },
+    {
+      "skill": 41065
+    },
+    {
+      "skill": 10169
+    },
+    {
+      "skill": 10331
+    },
+    {
+      "skill": 10190
+    },
+    {
+      "skill": 10216
+    },
+    {
+      "skill": 43761
+    },
+    {
+      "skill": 10191
+    },
+    {
+      "skill": 10310
+    },
+    {
+      "skill": 10189
+    },
+    {
+      "skill": 45449
+    },
+    {
+      "skill": 45243
+    },
+    {
+      "skill": 10273,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 44791,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

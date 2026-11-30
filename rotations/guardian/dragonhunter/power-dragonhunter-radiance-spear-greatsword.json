@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Dragonhunter (Radiance - Spear / Greatsword)",
+    "profession": "Guardian",
+    "eliteSpec": 27,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/so5x-20260418-005724_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "9080": {
+      "rechargeMs": 7199
+    },
+    "9081": {
+      "rechargeMs": 6734
+    },
+    "9146": {
+      "rechargeMs": 9233
+    },
+    "9147": {
+      "rechargeMs": 18933
+    },
+    "30364": {
+      "rechargeMs": 13334
+    },
+    "72978": {
+      "rechargeMs": 10133
+    },
+    "73132": {
+      "rechargeMs": 16568
+    }
+  },
+  "opener": [
+    {
+      "skill": 73132
+    },
+    {
+      "skill": 72940
+    },
+    {
+      "skill": 72978
+    },
+    {
+      "skill": 73094
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 30273
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9081
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30273
+    },
+    {
+      "skill": 30025
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 73132
+    },
+    {
+      "skill": 73094
+    },
+    {
+      "skill": 30364
+    },
+    {
+      "skill": 72978
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 72940
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 9137,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73055,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

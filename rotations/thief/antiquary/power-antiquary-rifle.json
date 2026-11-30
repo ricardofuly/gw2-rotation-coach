@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Antiquary (Rifle)",
+    "profession": "Thief",
+    "eliteSpec": 77,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/3zlF-20261114-125028_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210361
+  },
+  "skills": {
+    "76725": {
+      "rechargeMs": 962
+    },
+    "77230": {
+      "rechargeMs": 12000
+    },
+    "77255": {
+      "rechargeMs": 40764
+    },
+    "77397": {
+      "rechargeMs": 20986
+    }
+  },
+  "opener": [
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 77230
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 77230
+    },
+    {
+      "skill": 76895
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 76816
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

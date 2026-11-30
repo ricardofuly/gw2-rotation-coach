@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Mechanist (One Kit - Spear)",
+    "profession": "Engineer",
+    "eliteSpec": 70,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/TC3k-20260414-194954_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "63095": {
+      "rechargeMs": 72525
+    },
+    "72974": {
+      "rechargeMs": 17484
+    },
+    "73002": {
+      "rechargeMs": 10074
+    },
+    "73122": {
+      "rechargeMs": 4633
+    }
+  },
+  "opener": [
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 72944
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 72944
+    },
+    {
+      "skill": 72944
+    },
+    {
+      "skill": 72944
+    }
+  ],
+  "priority": [
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 72944,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

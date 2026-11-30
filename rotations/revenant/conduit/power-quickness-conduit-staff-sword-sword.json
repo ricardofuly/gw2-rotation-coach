@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Conduit (Staff / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 79,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/D80D-20261110-232732_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210232
+  },
+  "skills": {
+    "29233": {
+      "rechargeMs": 4718
+    },
+    "77371": {
+      "rechargeMs": 16160
+    },
+    "78661": {
+      "rechargeMs": 7800
+    },
+    "78845": {
+      "rechargeMs": 7396
+    }
+  },
+  "opener": [
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77371
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 77141
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 76610
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

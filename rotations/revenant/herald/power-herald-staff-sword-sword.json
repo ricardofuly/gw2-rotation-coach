@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Herald (Staff / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 52,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/cEAa-20250211-232646_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 175086
+  },
+  "opener": [
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    }
+  ],
+  "priority": [
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 26644
+    },
+    {
+      "skill": 27014
+    },
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28085
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 28379
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Reaper (Spear / Dagger & Sword)",
+    "profession": "Necromancer",
+    "eliteSpec": 34,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/0guM-20260727-192026_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "10529": {
+      "rechargeMs": 10441
+    },
+    "10607": {
+      "rechargeMs": 20597
+    },
+    "30504": {
+      "rechargeMs": 25593
+    },
+    "30557": {
+      "rechargeMs": 25596
+    },
+    "30670": {
+      "rechargeMs": 12917
+    },
+    "73068": {
+      "rechargeMs": 1038
+    },
+    "73107": {
+      "rechargeMs": 7680
+    }
+  },
+  "opener": [
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 30670
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 30792
+    },
+    {
+      "skill": 29442
+    },
+    {
+      "skill": 30825
+    },
+    {
+      "skill": 29958
+    },
+    {
+      "skill": 30557
+    },
+    {
+      "skill": 30504
+    },
+    {
+      "skill": 29442
+    },
+    {
+      "skill": 73007
+    },
+    {
+      "skill": 73013
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 73068
+    }
+  ],
+  "priority": [
+    {
+      "skill": 10549
+    },
+    {
+      "skill": 30557
+    },
+    {
+      "skill": 30504
+    },
+    {
+      "skill": 29958
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 73007
+    },
+    {
+      "skill": 71998
+    },
+    {
+      "skill": 71813
+    },
+    {
+      "skill": 30670
+    },
+    {
+      "skill": 73013
+    },
+    {
+      "skill": 10529
+    },
+    {
+      "skill": 30792
+    },
+    {
+      "skill": 69302
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 30825
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 29442,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73012,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 10702,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 29458,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 30278,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

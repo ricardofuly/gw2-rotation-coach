@@ -1,0 +1,200 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Catalyst (Sword & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 67,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/hipN-20260716-103411_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 203989
+  },
+  "skills": {
+    "5529": {
+      "rechargeMs": 6560
+    },
+    "5557": {
+      "rechargeMs": 13516
+    },
+    "5690": {
+      "rechargeMs": 13642
+    },
+    "5691": {
+      "rechargeMs": 11399
+    },
+    "43803": {
+      "rechargeMs": 11757
+    },
+    "44451": {
+      "rechargeMs": 10478
+    },
+    "44998": {
+      "rechargeMs": 11840
+    },
+    "62723": {
+      "rechargeMs": 13401
+    },
+    "62813": {
+      "rechargeMs": 12238
+    },
+    "62837": {
+      "rechargeMs": 13560
+    },
+    "62940": {
+      "rechargeMs": 12119
+    },
+    "62965": {
+      "rechargeMs": 16359
+    }
+  },
+  "opener": [
+    {
+      "skill": 44998
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 43803
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 62813
+    },
+    {
+      "skill": 62965
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 44451
+    },
+    {
+      "skill": 45313
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 44681
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 62837
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 44681
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 44681
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 62723
+    },
+    {
+      "skill": 5494
+    }
+  ],
+  "priority": [
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 62965
+    },
+    {
+      "skill": 40139
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 62837
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 62723
+    },
+    {
+      "skill": 62813
+    },
+    {
+      "skill": 62940
+    },
+    {
+      "skill": 44998
+    },
+    {
+      "skill": 43803
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 44451
+    },
+    {
+      "skill": 45313
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 44681,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 39964,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 43616,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

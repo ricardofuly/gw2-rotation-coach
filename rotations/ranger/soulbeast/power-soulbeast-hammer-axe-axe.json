@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Soulbeast (Hammer / Axe & Axe)",
+    "profession": "Ranger",
+    "eliteSpec": 55,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Z9tE-20261120-143734_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "12480": {
+      "rechargeMs": 4454
+    },
+    "12490": {
+      "rechargeMs": 7110
+    },
+    "12492": {
+      "rechargeMs": 25284
+    },
+    "12633": {
+      "rechargeMs": 25400
+    },
+    "12638": {
+      "rechargeMs": 10124
+    },
+    "40625": {
+      "rechargeMs": 6928
+    },
+    "44514": {
+      "rechargeMs": 13202
+    }
+  },
+  "opener": [
+    {
+      "skill": 40729
+    },
+    {
+      "skill": 12633
+    },
+    {
+      "skill": 40625
+    },
+    {
+      "skill": 44514
+    },
+    {
+      "skill": 12638
+    },
+    {
+      "skill": 12490
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 12639
+    },
+    {
+      "skill": 12466
+    },
+    {
+      "skill": 40625
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 12466
+    },
+    {
+      "skill": 12466
+    },
+    {
+      "skill": 12466
+    }
+  ],
+  "priority": [
+    {
+      "skill": 12516
+    },
+    {
+      "skill": 12633
+    },
+    {
+      "skill": 12492
+    },
+    {
+      "skill": 12639
+    },
+    {
+      "skill": 40729
+    },
+    {
+      "skill": 44514
+    },
+    {
+      "skill": 69262
+    },
+    {
+      "skill": 12638
+    },
+    {
+      "skill": 12490
+    },
+    {
+      "skill": 40625
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 12466,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 63118,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

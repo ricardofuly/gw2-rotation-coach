@@ -11,7 +11,8 @@
     "test": "vitest",
     "testvector": "tsx scripts/make-testvector.ts",
     "rotations:check": "tsx scripts/rotations.ts check",
-    "rotations:index": "tsx scripts/rotations.ts index"
+    "rotations:index": "tsx scripts/rotations.ts index",
+    "benchmarks": "tsx scripts/benchmarks.ts"
   },
   "dependencies": {
     "ajv": "^8.20.0",

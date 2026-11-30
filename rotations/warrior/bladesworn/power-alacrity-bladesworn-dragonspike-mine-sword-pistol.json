@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Bladesworn (Dragonspike Mine - Sword & Pistol)",
+    "profession": "Warrior",
+    "eliteSpec": 68,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://b.dps.report/RkoQ-20260727-031118_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "62745": {
+      "rechargeMs": 7398
+    },
+    "62803": {
+      "rechargeMs": 2483
+    },
+    "62901": {
+      "rechargeMs": 24840
+    },
+    "62960": {
+      "rechargeMs": 18207
+    }
+  },
+  "opener": [
+    {
+      "skill": 62800
+    },
+    {
+      "skill": 62745
+    },
+    {
+      "skill": 62803
+    },
+    {
+      "skill": 62967
+    },
+    {
+      "skill": 62960
+    },
+    {
+      "skill": 62803
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62901
+    },
+    {
+      "skill": 14402
+    },
+    {
+      "skill": 62960
+    },
+    {
+      "skill": 62697
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 62745
+    },
+    {
+      "skill": 62803
+    },
+    {
+      "skill": 68085
+    },
+    {
+      "skill": 62967
+    },
+    {
+      "skill": 62800
+    },
+    {
+      "skill": 14364,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Scrapper (Hammer)",
+    "profession": "Engineer",
+    "eliteSpec": 43,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/55xd-20260422-192633_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199301
+  },
+  "skills": {
+    "6161": {
+      "rechargeMs": 10605
+    },
+    "30088": {
+      "rechargeMs": 5522
+    },
+    "30357": {
+      "rechargeMs": 16725
+    },
+    "30713": {
+      "rechargeMs": 16700
+    },
+    "56920": {
+      "rechargeMs": 20671
+    }
+  },
+  "opener": [
+    {
+      "skill": 30713
+    },
+    {
+      "skill": 30088
+    },
+    {
+      "skill": 56920
+    },
+    {
+      "skill": 6161
+    },
+    {
+      "skill": 30501
+    },
+    {
+      "skill": 30088
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 30800
+    },
+    {
+      "skill": 30501
+    }
+  ],
+  "priority": [
+    {
+      "skill": 56920
+    },
+    {
+      "skill": 30357
+    },
+    {
+      "skill": 30713
+    },
+    {
+      "skill": 6161
+    },
+    {
+      "skill": 30088
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 30800
+    },
+    {
+      "skill": 30501,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

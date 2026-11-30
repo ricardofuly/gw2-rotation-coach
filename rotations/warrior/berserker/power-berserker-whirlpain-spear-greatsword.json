@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Berserker (Whirlpain - Spear / Greatsword)",
+    "profession": "Warrior",
+    "eliteSpec": 18,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/JRP9-20260422-175524_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199301
+  },
+  "skills": {
+    "14510": {
+      "rechargeMs": 12733
+    },
+    "72897": {
+      "rechargeMs": 4449
+    },
+    "72992": {
+      "rechargeMs": 12650
+    },
+    "73103": {
+      "rechargeMs": 1683
+    }
+  },
+  "opener": [
+    {
+      "skill": 72992
+    },
+    {
+      "skill": 73103
+    },
+    {
+      "skill": 72897
+    },
+    {
+      "skill": 72959
+    },
+    {
+      "skill": 14510
+    },
+    {
+      "skill": 29852
+    },
+    {
+      "skill": 14554
+    },
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14447
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 72897
+    },
+    {
+      "skill": 73103
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14446
+    },
+    {
+      "skill": 30189
+    },
+    {
+      "skill": 30343
+    },
+    {
+      "skill": 73009
+    },
+    {
+      "skill": 14510
+    },
+    {
+      "skill": 72992
+    },
+    {
+      "skill": 72959
+    },
+    {
+      "skill": 14447
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 14554
+    },
+    {
+      "skill": 29852
+    },
+    {
+      "skill": 72897
+    },
+    {
+      "skill": 73103
+    },
+    {
+      "skill": 72958,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

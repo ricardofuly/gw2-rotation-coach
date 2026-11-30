@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Spellbreaker (Hammer / Dagger & Mace)",
+    "profession": "Warrior",
+    "eliteSpec": 61,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/dzrB-20260721-123458_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204343
+  },
+  "skills": {
+    "14359": {
+      "rechargeMs": 15121
+    },
+    "14386": {
+      "rechargeMs": 1759
+    },
+    "14511": {
+      "rechargeMs": 21402
+    },
+    "14516": {
+      "rechargeMs": 21398
+    },
+    "14518": {
+      "rechargeMs": 1117
+    },
+    "44937": {
+      "rechargeMs": 10178
+    }
+  },
+  "opener": [
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14359
+    },
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 40601
+    },
+    {
+      "skill": 14482
+    },
+    {
+      "skill": 14386
+    },
+    {
+      "skill": 14511
+    },
+    {
+      "skill": 14358
+    },
+    {
+      "skill": 14386
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 42745
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14511
+    },
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14359
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14482
+    },
+    {
+      "skill": 40601
+    },
+    {
+      "skill": 14386
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 42745,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14358,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

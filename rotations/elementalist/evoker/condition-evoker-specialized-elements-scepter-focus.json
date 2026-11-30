@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Evoker Specialized Elements (Scepter & Focus)",
+    "profession": "Elementalist",
+    "eliteSpec": 80,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/KZ1Q-20261115-170046_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210361
+  },
+  "skills": {
+    "5497": {
+      "rechargeMs": 7756
+    },
+    "5535": {
+      "rechargeMs": 16162
+    },
+    "5542": {
+      "rechargeMs": 10280
+    },
+    "5675": {
+      "rechargeMs": 5074
+    },
+    "5692": {
+      "rechargeMs": 3834
+    }
+  },
+  "opener": [
+    {
+      "skill": 5497
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5535
+    },
+    {
+      "skill": 76643
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 76643
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 76585
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 76643
+    },
+    {
+      "skill": 5497
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 76643
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 76643
+    }
+  ],
+  "priority": [
+    {
+      "skill": 5535
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5497
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 76643
+    },
+    {
+      "skill": 76585
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

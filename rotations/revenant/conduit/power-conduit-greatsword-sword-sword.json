@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Conduit (Greatsword / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 79,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/7T0S-20261111-235040_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210286
+  },
+  "skills": {
+    "27074": {
+      "rechargeMs": 12496
+    },
+    "28472": {
+      "rechargeMs": 13084
+    },
+    "62895": {
+      "rechargeMs": 7160
+    },
+    "62929": {
+      "rechargeMs": 12920
+    },
+    "77371": {
+      "rechargeMs": 16402
+    }
+  },
+  "opener": [
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 77371
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 76610
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 77141
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 29057
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77371
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 62929
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 77141
+    },
+    {
+      "skill": 78661
+    },
+    {
+      "skill": 78845
+    },
+    {
+      "skill": 62895
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 76968
+    },
+    {
+      "skill": 62692
+    },
+    {
+      "skill": 76610
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 62913,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

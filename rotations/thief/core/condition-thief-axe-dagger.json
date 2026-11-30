@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Thief (Axe & Dagger)",
+    "profession": "Thief",
+    "eliteSpec": null,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Wk0o-20260810-102421_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "13026": {
+      "rechargeMs": 24764
+    },
+    "13027": {
+      "rechargeMs": 22918
+    },
+    "13028": {
+      "rechargeMs": 20608
+    },
+    "13037": {
+      "rechargeMs": 24239
+    }
+  },
+  "opener": [
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 71864
+    },
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 71864
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 71864
+    },
+    {
+      "skill": 71852
+    }
+  ],
+  "priority": [
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 13027
+    },
+    {
+      "skill": 13028
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71864
+    },
+    {
+      "skill": 16432
+    },
+    {
+      "skill": 71967,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

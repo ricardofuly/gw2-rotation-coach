@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Untamed (Beastmastery - Hammer / Sword & Axe)",
+    "profession": "Ranger",
+    "eliteSpec": 72,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Y8R1-20261122-115922_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "12516": {
+      "rechargeMs": 53118
+    },
+    "12633": {
+      "rechargeMs": 22518
+    },
+    "12638": {
+      "rechargeMs": 10556
+    },
+    "12639": {
+      "rechargeMs": 23722
+    },
+    "63209": {
+      "rechargeMs": 11683
+    },
+    "63258": {
+      "rechargeMs": 11398
+    }
+  },
+  "opener": [
+    {
+      "skill": 12633
+    },
+    {
+      "skill": 63209
+    },
+    {
+      "skill": 63258
+    },
+    {
+      "skill": 63094
+    },
+    {
+      "skill": 63147
+    },
+    {
+      "skill": 12638
+    },
+    {
+      "skill": 12482
+    },
+    {
+      "skill": 69203
+    },
+    {
+      "skill": 12639
+    },
+    {
+      "skill": 12471
+    }
+  ],
+  "priority": [
+    {
+      "skill": 12516
+    },
+    {
+      "skill": 12639
+    },
+    {
+      "skill": 12633
+    },
+    {
+      "skill": 63094
+    },
+    {
+      "skill": 12493
+    },
+    {
+      "skill": 63209
+    },
+    {
+      "skill": 63258
+    },
+    {
+      "skill": 12638
+    },
+    {
+      "skill": 12482
+    },
+    {
+      "skill": 69203
+    },
+    {
+      "skill": 63147
+    },
+    {
+      "skill": 63344
+    },
+    {
+      "skill": 63118,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 12471,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Antiquary (Spear)",
+    "profession": "Thief",
+    "eliteSpec": 77,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/kHQ6-20261115-181815_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210361
+  },
+  "skills": {
+    "13026": {
+      "rechargeMs": 6568
+    },
+    "13028": {
+      "rechargeMs": 5002
+    },
+    "13037": {
+      "rechargeMs": 5000
+    },
+    "77255": {
+      "rechargeMs": 41040
+    },
+    "77397": {
+      "rechargeMs": 17316
+    }
+  },
+  "opener": [
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 13037
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 13028
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 76895
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 73041
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 76582
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

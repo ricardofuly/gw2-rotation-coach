@@ -7,7 +7,7 @@ import type { Role } from "../src/model/rotation";
 
 export interface RotationIndexEntry {
   path: string; name: string; profession: string; eliteSpec: number | null;
-  role: Role; author: string; updated: string;
+  role: Role; author: string; updated: string; buildCode?: string; source?: string;
 }
 export interface RotationIndex { generated: string; rotations: RotationIndexEntry[] }
 
@@ -26,7 +26,7 @@ function rel(dir: string, file: string): string {
 }
 
 function rotationFiles(dir: string): string[] {
-  return jsonFiles(dir).filter((f) => rel(dir, f) !== "index.json");
+  return jsonFiles(dir).filter((f) => !["index.json", "sources.json"].includes(rel(dir, f)));
 }
 
 export function checkRotations(dir: string): string[] {
@@ -59,7 +59,8 @@ export function buildIndex(dir: string): RotationIndex {
     if (!r.ok) continue;
     const m = r.rotation.meta;
     rotations.push({ path, name: m.name, profession: m.profession, eliteSpec: m.eliteSpec,
-      role: m.role, author: m.author, updated: m.updated });
+      role: m.role, author: m.author, updated: m.updated,
+      ...(m.buildCode ? { buildCode: m.buildCode } : {}), ...(m.source ? { source: m.source } : {}) });
   }
   rotations.sort((a, b) => {
     const [pa, sa] = a.path.split("/");

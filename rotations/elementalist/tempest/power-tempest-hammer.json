@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Tempest (Hammer)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/wmOo-20260715-204042_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 203989
+  },
+  "skills": {
+    "5539": {
+      "rechargeMs": 918
+    },
+    "30662": {
+      "rechargeMs": 21877
+    },
+    "62716": {
+      "rechargeMs": 16956
+    },
+    "62778": {
+      "rechargeMs": 18721
+    },
+    "62812": {
+      "rechargeMs": 8956
+    },
+    "62910": {
+      "rechargeMs": 21839
+    }
+  },
+  "opener": [
+    {
+      "skill": 62716
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 62925
+    },
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 62807
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5539
+    },
+    {
+      "skill": 5539
+    },
+    {
+      "skill": 62812
+    },
+    {
+      "skill": 5539
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 62778
+    },
+    {
+      "skill": 62975
+    },
+    {
+      "skill": 62976
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 62747
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 62910
+    },
+    {
+      "skill": 62807
+    },
+    {
+      "skill": 62778
+    },
+    {
+      "skill": 62975
+    },
+    {
+      "skill": 62758
+    },
+    {
+      "skill": 62834
+    },
+    {
+      "skill": 62887
+    },
+    {
+      "skill": 62716
+    },
+    {
+      "skill": 62812
+    },
+    {
+      "skill": 62976
+    },
+    {
+      "skill": 5539
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 62747,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 62925,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

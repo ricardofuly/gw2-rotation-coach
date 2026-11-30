@@ -1,0 +1,143 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Tempest (Sword & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/y7fU-20260414-200827_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "5522": {
+      "rechargeMs": 17556
+    },
+    "5529": {
+      "rechargeMs": 6520
+    },
+    "5557": {
+      "rechargeMs": 13961
+    },
+    "5691": {
+      "rechargeMs": 13960
+    },
+    "30662": {
+      "rechargeMs": 20159
+    },
+    "43803": {
+      "rechargeMs": 11077
+    },
+    "44451": {
+      "rechargeMs": 13962
+    }
+  },
+  "opener": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 43803
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 44451
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 45313
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 44681
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 43616
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5494
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 40139
+    },
+    {
+      "skill": 44451
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 43803
+    },
+    {
+      "skill": 45313
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 44681,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 39964,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 43616,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

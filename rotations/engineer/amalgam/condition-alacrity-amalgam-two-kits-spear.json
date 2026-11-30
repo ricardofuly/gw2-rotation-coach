@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Amalgam (Two Kits - Spear)",
+    "profession": "Engineer",
+    "eliteSpec": 75,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/8L6H-20260420-164415_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "72974": {
+      "rechargeMs": 17080
+    },
+    "73002": {
+      "rechargeMs": 10119
+    },
+    "73122": {
+      "rechargeMs": 4637
+    },
+    "76642": {
+      "rechargeMs": 33079
+    },
+    "76993": {
+      "rechargeMs": 41078
+    },
+    "77209": {
+      "rechargeMs": 20600
+    }
+  },
+  "opener": [
+    {
+      "skill": 76993
+    },
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5927
+    },
+    {
+      "skill": 77209
+    },
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5927
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76993
+    },
+    {
+      "skill": 76642
+    },
+    {
+      "skill": 77209
+    },
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5927
+    },
+    {
+      "skill": 72944,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

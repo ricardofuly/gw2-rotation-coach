@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Dragonhunter (Radiance - Longbow / Greatsword)",
+    "profession": "Guardian",
+    "eliteSpec": 27,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/5vcf-42179lbdh-_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 200967
+  },
+  "skills": {
+    "9080": {
+      "rechargeMs": 7761
+    },
+    "9081": {
+      "rechargeMs": 6800
+    },
+    "9146": {
+      "rechargeMs": 9199
+    },
+    "9147": {
+      "rechargeMs": 18316
+    },
+    "29789": {
+      "rechargeMs": 10002
+    },
+    "30364": {
+      "rechargeMs": 13317
+    },
+    "30628": {
+      "rechargeMs": 16999
+    }
+  },
+  "opener": [
+    {
+      "skill": 29789
+    },
+    {
+      "skill": 30628
+    },
+    {
+      "skill": 30229
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 30273
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9081
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30273
+    },
+    {
+      "skill": 30025
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 30628
+    },
+    {
+      "skill": 30364
+    },
+    {
+      "skill": 29789
+    },
+    {
+      "skill": 29630
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 30229
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 30471,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 9137,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

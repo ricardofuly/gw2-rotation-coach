@@ -1,0 +1,175 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Boon Chronomancer (Greatsword / Spear)",
+    "profession": "Mesmer",
+    "eliteSpec": 40,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/cTKh-20260418-105807_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "10218": {
+      "rechargeMs": 5283
+    },
+    "10221": {
+      "rechargeMs": 1516
+    },
+    "10333": {
+      "rechargeMs": 3126
+    },
+    "21750": {
+      "rechargeMs": 8675
+    },
+    "30359": {
+      "rechargeMs": 44597
+    },
+    "30525": {
+      "rechargeMs": 14523
+    },
+    "30814": {
+      "rechargeMs": 3441
+    },
+    "56928": {
+      "rechargeMs": 10035
+    },
+    "56930": {
+      "rechargeMs": 566
+    },
+    "72946": {
+      "rechargeMs": 8675
+    },
+    "73093": {
+      "rechargeMs": 1234
+    },
+    "73152": {
+      "rechargeMs": 7400
+    }
+  },
+  "opener": [
+    {
+      "skill": 73152
+    },
+    {
+      "skill": 73154
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 10219
+    },
+    {
+      "skill": 29830
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 56928
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 10333
+    },
+    {
+      "skill": 10218
+    },
+    {
+      "skill": 56930
+    },
+    {
+      "skill": 30814
+    },
+    {
+      "skill": 10220
+    },
+    {
+      "skill": 10333
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 56930
+    },
+    {
+      "skill": 30525
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30359
+    },
+    {
+      "skill": 56873
+    },
+    {
+      "skill": 10220
+    },
+    {
+      "skill": 72957
+    },
+    {
+      "skill": 30525
+    },
+    {
+      "skill": 56928
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 73152
+    },
+    {
+      "skill": 10218
+    },
+    {
+      "skill": 30814
+    },
+    {
+      "skill": 10333
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 56930
+    },
+    {
+      "skill": 10219,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73154,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

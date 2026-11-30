@@ -72,6 +72,17 @@ export const en = {
   restartNewTarget: "New target",
   restartAfterPause: "After pause",
   restartExitCombat: "Leaving combat",
+  buildCode: "Build template code",
+  buildCodePlaceholder: "[&DQg...] from the game's build template",
+  search: "Search rotations",
+  copyBuildCode: "Copy build code",
+  benchmarkDraft: "Benchmark draft",
+  viewLog: "Log",
+  galleryCount: "{n} rotations",
+  galleryCredit: "Benchmark drafts are generated from public golem benchmark logs published by Snow Crows. Review and refine them before relying on them.",
+  whereLogs: "Where to find logs",
+  whereLogsText: "Open a build on the Snow Crows benchmarks page, copy its dps.report link and paste it here. Any dps.report log of your own golem run works too.",
+  snowCrows: "Snow Crows benchmarks",
 } as const;
 
 export type Strings = Record<keyof typeof en, string>;

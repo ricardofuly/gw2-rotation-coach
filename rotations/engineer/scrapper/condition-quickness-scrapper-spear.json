@@ -1,0 +1,83 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Quickness Scrapper (Spear)",
+    "profession": "Engineer",
+    "eliteSpec": 43,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/flw8-20260419-043611_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "30357": {
+      "rechargeMs": 16880
+    },
+    "72974": {
+      "rechargeMs": 17239
+    }
+  },
+  "opener": [
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 30357
+    },
+    {
+      "skill": 5927
+    },
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 30800
+    },
+    {
+      "skill": 5927
+    }
+  ],
+  "priority": [
+    {
+      "skill": 72974
+    },
+    {
+      "skill": 30357
+    },
+    {
+      "skill": 73002
+    },
+    {
+      "skill": 73122
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 5927
+    },
+    {
+      "skill": 30800
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

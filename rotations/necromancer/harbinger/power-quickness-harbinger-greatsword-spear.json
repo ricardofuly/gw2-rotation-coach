@@ -1,0 +1,188 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Harbinger (Greatsword / Spear)",
+    "profession": "Necromancer",
+    "eliteSpec": 64,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Hf0X-20260726-233733_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "10546": {
+      "rechargeMs": 20483
+    },
+    "29855": {
+      "rechargeMs": 16765
+    },
+    "30163": {
+      "rechargeMs": 1962
+    },
+    "62539": {
+      "rechargeMs": 8360
+    },
+    "62621": {
+      "rechargeMs": 5196
+    },
+    "62655": {
+      "rechargeMs": 50515
+    },
+    "62662": {
+      "rechargeMs": 20841
+    },
+    "62667": {
+      "rechargeMs": 20841
+    },
+    "62672": {
+      "rechargeMs": 5873
+    },
+    "73007": {
+      "rechargeMs": 17795
+    },
+    "73013": {
+      "rechargeMs": 10115
+    },
+    "73068": {
+      "rechargeMs": 958
+    },
+    "73107": {
+      "rechargeMs": 8281
+    }
+  },
+  "opener": [
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 62662
+    },
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 62567
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62539
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 62563
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62611
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 29740
+    },
+    {
+      "skill": 62662
+    },
+    {
+      "skill": 62667
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 62530
+    },
+    {
+      "skill": 62563
+    },
+    {
+      "skill": 73007
+    },
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 73013
+    },
+    {
+      "skill": 62567
+    },
+    {
+      "skill": 30860
+    },
+    {
+      "skill": 62539
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 30163
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 62611,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 29705,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73012,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

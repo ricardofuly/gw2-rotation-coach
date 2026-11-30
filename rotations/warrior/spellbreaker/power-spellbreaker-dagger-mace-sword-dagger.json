@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Spellbreaker (Dagger & Mace / Sword & Dagger)",
+    "profession": "Warrior",
+    "eliteSpec": 61,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/rNSM-20260720-201159_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204132
+  },
+  "skills": {
+    "14404": {
+      "rechargeMs": 16042
+    },
+    "14410": {
+      "rechargeMs": 33
+    },
+    "14415": {
+      "rechargeMs": 14875
+    },
+    "14518": {
+      "rechargeMs": 799
+    },
+    "44937": {
+      "rechargeMs": 10482
+    },
+    "69297": {
+      "rechargeMs": 7400
+    }
+  },
+  "opener": [
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 42745
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 44004
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 45160
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 45160
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14502
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 42745
+    },
+    {
+      "skill": 42745
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14404
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 44004
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14502
+    },
+    {
+      "skill": 45160
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14410
+    },
+    {
+      "skill": 42745,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14364,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

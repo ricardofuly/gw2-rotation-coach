@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Tempest (Pistol & Warhorn)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/N14V-20261116-101717_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210361
+  },
+  "skills": {
+    "5542": {
+      "rechargeMs": 10396
+    },
+    "5571": {
+      "rechargeMs": 12912
+    },
+    "29533": {
+      "rechargeMs": 22916
+    },
+    "30336": {
+      "rechargeMs": 20156
+    },
+    "30795": {
+      "rechargeMs": 22802
+    },
+    "71828": {
+      "rechargeMs": 5640
+    },
+    "71842": {
+      "rechargeMs": 8192
+    },
+    "71935": {
+      "rechargeMs": 10680
+    },
+    "71940": {
+      "rechargeMs": 8476
+    },
+    "72032": {
+      "rechargeMs": 5288
+    }
+  },
+  "opener": [
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 29533
+    }
+  ],
+  "priority": [
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 30795
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 71857
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 71966
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 71893,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71929,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

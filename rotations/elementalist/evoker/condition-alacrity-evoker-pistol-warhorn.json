@@ -1,0 +1,192 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Evoker (Pistol & Warhorn)",
+    "profession": "Elementalist",
+    "eliteSpec": 80,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/TBK6-20260603-102925_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 201671
+  },
+  "skills": {
+    "5542": {
+      "rechargeMs": 10246
+    },
+    "5571": {
+      "rechargeMs": 12778
+    },
+    "29533": {
+      "rechargeMs": 20191
+    },
+    "30008": {
+      "rechargeMs": 21165
+    },
+    "30336": {
+      "rechargeMs": 20193
+    },
+    "30795": {
+      "rechargeMs": 20684
+    },
+    "71842": {
+      "rechargeMs": 8379
+    },
+    "71940": {
+      "rechargeMs": 8867
+    },
+    "72032": {
+      "rechargeMs": 4185
+    },
+    "76711": {
+      "rechargeMs": 15118
+    }
+  },
+  "opener": [
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 76707
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 71893
+    },
+    {
+      "skill": 71893
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 71893
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30864
+    },
+    {
+      "skill": 30008
+    },
+    {
+      "skill": 30795
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 71966
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 76707
+    },
+    {
+      "skill": 71893,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71904,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 72033,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71929,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

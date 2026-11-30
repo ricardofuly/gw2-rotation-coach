@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Scrapper (Hammer)",
+    "profession": "Engineer",
+    "eliteSpec": 43,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/aYw6-20260505-134146_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199694
+  },
+  "skills": {
+    "6161": {
+      "rechargeMs": 10039
+    },
+    "30088": {
+      "rechargeMs": 5519
+    },
+    "30713": {
+      "rechargeMs": 16802
+    },
+    "56920": {
+      "rechargeMs": 20479
+    }
+  },
+  "opener": [
+    {
+      "skill": 56920
+    },
+    {
+      "skill": 6161
+    },
+    {
+      "skill": 30713
+    },
+    {
+      "skill": 30088
+    },
+    {
+      "skill": 30501
+    }
+  ],
+  "priority": [
+    {
+      "skill": 56920
+    },
+    {
+      "skill": 30713
+    },
+    {
+      "skill": 6161
+    },
+    {
+      "skill": 30088
+    },
+    {
+      "skill": 30800
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 30501,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

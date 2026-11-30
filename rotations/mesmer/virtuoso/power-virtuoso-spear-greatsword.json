@@ -1,0 +1,172 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Virtuoso (Spear / Greatsword)",
+    "profession": "Mesmer",
+    "eliteSpec": 66,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/pdr5-20261118-181538_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "10218": {
+      "rechargeMs": 8802
+    },
+    "10221": {
+      "rechargeMs": 1488
+    },
+    "10267": {
+      "rechargeMs": 6508
+    },
+    "21750": {
+      "rechargeMs": 25116
+    },
+    "24755": {
+      "rechargeMs": 52958
+    },
+    "62597": {
+      "rechargeMs": 25198
+    },
+    "62602": {
+      "rechargeMs": 25190
+    },
+    "62617": {
+      "rechargeMs": 11004
+    },
+    "72946": {
+      "rechargeMs": 10158
+    },
+    "73093": {
+      "rechargeMs": 1234
+    },
+    "73152": {
+      "rechargeMs": 8992
+    }
+  },
+  "opener": [
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 24755
+    },
+    {
+      "skill": 72957
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 10219
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 10218
+    },
+    {
+      "skill": 10333
+    },
+    {
+      "skill": 62617
+    },
+    {
+      "skill": 10267
+    },
+    {
+      "skill": 45425
+    },
+    {
+      "skill": 10219
+    },
+    {
+      "skill": 10219
+    },
+    {
+      "skill": 62616
+    },
+    {
+      "skill": 10219
+    },
+    {
+      "skill": 10333
+    }
+  ],
+  "priority": [
+    {
+      "skill": 24755
+    },
+    {
+      "skill": 68273
+    },
+    {
+      "skill": 62597
+    },
+    {
+      "skill": 62602
+    },
+    {
+      "skill": 21750
+    },
+    {
+      "skill": 45425
+    },
+    {
+      "skill": 72957
+    },
+    {
+      "skill": 62616
+    },
+    {
+      "skill": 62617
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 73152
+    },
+    {
+      "skill": 10218
+    },
+    {
+      "skill": 10267
+    },
+    {
+      "skill": 10333
+    },
+    {
+      "skill": 10221
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 10219,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73154,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

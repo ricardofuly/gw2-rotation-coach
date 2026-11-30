@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Mechanist (Sword & Pistol / Shield)",
+    "profession": "Engineer",
+    "eliteSpec": 70,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/TGBw-20260417-155354_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "5830": {
+      "rechargeMs": 17190
+    },
+    "5831": {
+      "rechargeMs": 10311
+    },
+    "63095": {
+      "rechargeMs": 73490
+    },
+    "69565": {
+      "rechargeMs": 9079
+    },
+    "71121": {
+      "rechargeMs": 3837
+    }
+  },
+  "opener": [
+    {
+      "skill": 5830
+    },
+    {
+      "skill": 71121
+    },
+    {
+      "skill": 69565
+    },
+    {
+      "skill": 70514
+    },
+    {
+      "skill": 70514
+    },
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 70514
+    },
+    {
+      "skill": 71121
+    },
+    {
+      "skill": 70514
+    },
+    {
+      "skill": 70514
+    },
+    {
+      "skill": 71121
+    }
+  ],
+  "priority": [
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 5830
+    },
+    {
+      "skill": 5831
+    },
+    {
+      "skill": 69565
+    },
+    {
+      "skill": 71121
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 70514,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

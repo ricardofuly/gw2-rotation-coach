@@ -6,6 +6,7 @@ import { fetchDpsReport } from "../importLog/dpsReport";
 import type { Rotation } from "../model/rotation";
 import { decodeShareCode } from "../model/shareCode";
 import { validateRotation } from "../model/validate";
+import { LogSources } from "./LogSources";
 
 interface Props { current: Rotation; professionSkills: SkillInfo[]; onLoad: (r: Rotation) => void }
 
@@ -79,6 +80,7 @@ export function ImportPanel({ current, professionSkills, onLoad }: Props) {
           <input id="dps-link" type="url" placeholder="https://dps.report/…" value={link} onChange={(e) => setLink(e.target.value)} />
           <button type="button" onClick={onLink} disabled={!link.trim()}>{t("loadLog")}</button>
         </span>
+        <LogSources />
         {log && (
           <div className="import__log">
             <label>

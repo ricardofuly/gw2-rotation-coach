@@ -12,10 +12,11 @@ function put(rel: string, content: string) {
   mkdirSync(join(p, ".."), { recursive: true });
   writeFileSync(p, content);
 }
-function rot(name: string, profession = "Elementalist") {
+function rot(name: string, profession = "Elementalist", extra: Record<string, unknown> = {}) {
   const r = JSON.parse(example);
   r.meta.name = name;
   r.meta.profession = profession;
+  Object.assign(r.meta, extra);
   return JSON.stringify(r);
 }
 
@@ -32,6 +33,14 @@ describe("rotations tooling", () => {
     const errs = checkRotations(dir);
     expect(errs.length).toBeGreaterThan(0);
     expect(errs[0]).toContain("elementalist/weaver/bad.json");
+  });
+  it("index carries build code and source, and ignores sources.json", () => {
+    put("elementalist/weaver/a.json", rot("A", "Elementalist", { buildCode: "[&DQgnNi0VKh4mDwAA]", source: "https://dps.report/x" }));
+    put("sources.json", "[]");
+    expect(checkRotations(dir)).toEqual([]);
+    const idx = buildIndex(dir);
+    expect(idx.rotations).toHaveLength(1);
+    expect(idx.rotations[0]).toMatchObject({ buildCode: "[&DQgnNi0VKh4mDwAA]", source: "https://dps.report/x" });
   });
   it("check rejects file not under <profession>/<spec>/", () => {
     put("loose.json", rot("Loose"));

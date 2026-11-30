@@ -1,0 +1,160 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Harbinger (Pistol & Torch / Scepter & Dagger)",
+    "profession": "Necromancer",
+    "eliteSpec": 64,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/NM1v-20261111-140057_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210232
+  },
+  "skills": {
+    "10562": {
+      "rechargeMs": 18440
+    },
+    "10706": {
+      "rechargeMs": 16994
+    },
+    "44296": {
+      "rechargeMs": 18156
+    },
+    "62513": {
+      "rechargeMs": 4716
+    },
+    "62530": {
+      "rechargeMs": 17802
+    },
+    "62539": {
+      "rechargeMs": 8724
+    },
+    "62621": {
+      "rechargeMs": 5006
+    },
+    "62667": {
+      "rechargeMs": 22242
+    },
+    "62672": {
+      "rechargeMs": 5794
+    }
+  },
+  "opener": [
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 62530
+    },
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 10562
+    },
+    {
+      "skill": 62511
+    },
+    {
+      "skill": 45846
+    },
+    {
+      "skill": 44296
+    },
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 62567
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 62563
+    },
+    {
+      "skill": 62539
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    },
+    {
+      "skill": 62611
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62655
+    },
+    {
+      "skill": 62667
+    },
+    {
+      "skill": 62563
+    },
+    {
+      "skill": 10562
+    },
+    {
+      "skill": 44296
+    },
+    {
+      "skill": 62530
+    },
+    {
+      "skill": 10706
+    },
+    {
+      "skill": 45846
+    },
+    {
+      "skill": 62511
+    },
+    {
+      "skill": 62567
+    },
+    {
+      "skill": 10532
+    },
+    {
+      "skill": 62539
+    },
+    {
+      "skill": 62672
+    },
+    {
+      "skill": 62621
+    },
+    {
+      "skill": 62513
+    },
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 62611,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 62517,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

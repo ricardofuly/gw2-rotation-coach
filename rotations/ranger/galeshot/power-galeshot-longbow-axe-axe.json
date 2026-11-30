@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Galeshot (Longbow / Axe & Axe)",
+    "profession": "Ranger",
+    "eliteSpec": 78,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/w2Ie-20260420-170700_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "12490": {
+      "rechargeMs": 9357
+    },
+    "76979": {
+      "rechargeMs": 43519
+    },
+    "77264": {
+      "rechargeMs": 17958
+    }
+  },
+  "opener": [
+    {
+      "skill": 12469
+    },
+    {
+      "skill": 76757
+    },
+    {
+      "skill": 77213
+    },
+    {
+      "skill": 12509
+    },
+    {
+      "skill": 77264
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 12490
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76979
+    },
+    {
+      "skill": 12469
+    },
+    {
+      "skill": 77264
+    },
+    {
+      "skill": 12511
+    },
+    {
+      "skill": 12638
+    },
+    {
+      "skill": 12490
+    },
+    {
+      "skill": 12509
+    },
+    {
+      "skill": 12480
+    },
+    {
+      "skill": 77213
+    },
+    {
+      "skill": 76787
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

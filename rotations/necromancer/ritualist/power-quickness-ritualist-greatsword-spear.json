@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Ritualist (Greatsword / Spear)",
+    "profession": "Necromancer",
+    "eliteSpec": 76,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/PEBh-20260414-172707_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "29855": {
+      "rechargeMs": 16634
+    },
+    "30163": {
+      "rechargeMs": 1120
+    },
+    "73013": {
+      "rechargeMs": 10120
+    },
+    "73068": {
+      "rechargeMs": 998
+    },
+    "73107": {
+      "rechargeMs": 9163
+    },
+    "76607": {
+      "rechargeMs": 15836
+    },
+    "76684": {
+      "rechargeMs": 15799
+    },
+    "76739": {
+      "rechargeMs": 16360
+    },
+    "76864": {
+      "rechargeMs": 5441
+    },
+    "76975": {
+      "rechargeMs": 16358
+    }
+  },
+  "opener": [
+    {
+      "skill": 76864
+    },
+    {
+      "skill": 76961
+    },
+    {
+      "skill": 76684
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 76607
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 77061
+    },
+    {
+      "skill": 76864
+    },
+    {
+      "skill": 29705
+    },
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 30163
+    },
+    {
+      "skill": 30860
+    },
+    {
+      "skill": 29705
+    }
+  ],
+  "priority": [
+    {
+      "skill": 29740
+    },
+    {
+      "skill": 73007
+    },
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 76739
+    },
+    {
+      "skill": 76975
+    },
+    {
+      "skill": 76607
+    },
+    {
+      "skill": 76684
+    },
+    {
+      "skill": 76961
+    },
+    {
+      "skill": 73013
+    },
+    {
+      "skill": 30860
+    },
+    {
+      "skill": 77238
+    },
+    {
+      "skill": 73107
+    },
+    {
+      "skill": 76864
+    },
+    {
+      "skill": 30163
+    },
+    {
+      "skill": 73068
+    },
+    {
+      "skill": 77061,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 29705,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73012,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

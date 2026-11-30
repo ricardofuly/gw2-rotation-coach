@@ -27,6 +27,7 @@ export interface RotationMeta {
   author: string;
   source?: string;
   gameBuild?: number;
+  buildCode?: string;  // GW2 build template chat code [&...]
   updated: string;
 }
 

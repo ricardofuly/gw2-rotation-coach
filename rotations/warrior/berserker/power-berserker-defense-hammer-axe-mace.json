@@ -1,0 +1,169 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Berserker (Defense - Hammer / Axe & Mace)",
+    "profession": "Warrior",
+    "eliteSpec": 18,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/HQq4-20260716-224707_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 203989
+  },
+  "skills": {
+    "14359": {
+      "rechargeMs": 15641
+    },
+    "14386": {
+      "rechargeMs": 1760
+    },
+    "14415": {
+      "rechargeMs": 16959
+    },
+    "14482": {
+      "rechargeMs": 6959
+    },
+    "14518": {
+      "rechargeMs": 2200
+    },
+    "29941": {
+      "rechargeMs": 16722
+    },
+    "30258": {
+      "rechargeMs": 8076
+    },
+    "30343": {
+      "rechargeMs": 16956
+    },
+    "30851": {
+      "rechargeMs": 1237
+    },
+    "30879": {
+      "rechargeMs": 1200
+    }
+  },
+  "opener": [
+    {
+      "skill": 30343
+    },
+    {
+      "skill": 14369
+    },
+    {
+      "skill": 30435
+    },
+    {
+      "skill": 30851
+    },
+    {
+      "skill": 29941
+    },
+    {
+      "skill": 30851
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 30851
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14421
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 30851
+    },
+    {
+      "skill": 14358
+    },
+    {
+      "skill": 14386
+    },
+    {
+      "skill": 14482
+    },
+    {
+      "skill": 14359
+    },
+    {
+      "skill": 14358
+    },
+    {
+      "skill": 30879
+    },
+    {
+      "skill": 30189
+    },
+    {
+      "skill": 30879
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14511
+    },
+    {
+      "skill": 30189
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 30343
+    },
+    {
+      "skill": 29941
+    },
+    {
+      "skill": 14359
+    },
+    {
+      "skill": 30258
+    },
+    {
+      "skill": 14482
+    },
+    {
+      "skill": 14421
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14386
+    },
+    {
+      "skill": 30851
+    },
+    {
+      "skill": 30879
+    },
+    {
+      "skill": 14398
+    },
+    {
+      "skill": 14358,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14369,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

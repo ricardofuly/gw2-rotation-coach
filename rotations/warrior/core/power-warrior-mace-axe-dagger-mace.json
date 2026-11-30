@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Warrior (Mace & Axe / Dagger & Mace)",
+    "profession": "Warrior",
+    "eliteSpec": null,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Nk0J-20260505-213635_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199694
+  },
+  "skills": {
+    "14404": {
+      "rechargeMs": 16172
+    },
+    "14410": {
+      "rechargeMs": 33
+    },
+    "14415": {
+      "rechargeMs": 15132
+    },
+    "14418": {
+      "rechargeMs": 10960
+    },
+    "14518": {
+      "rechargeMs": 836
+    },
+    "44937": {
+      "rechargeMs": 10328
+    }
+  },
+  "opener": [
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 14418
+    },
+    {
+      "skill": 14399
+    },
+    {
+      "skill": 14507
+    },
+    {
+      "skill": 14376
+    },
+    {
+      "skill": 14503
+    },
+    {
+      "skill": 42745
+    },
+    {
+      "skill": 42745
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14404
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14399
+    },
+    {
+      "skill": 14418
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 14503
+    },
+    {
+      "skill": 14507
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14410
+    },
+    {
+      "skill": 42745,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14376,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

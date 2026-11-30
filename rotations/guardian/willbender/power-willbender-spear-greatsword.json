@@ -1,0 +1,157 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Willbender (Spear / Greatsword)",
+    "profession": "Guardian",
+    "eliteSpec": 65,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/sTrJ-20261119-025414_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "9080": {
+      "rechargeMs": 5358
+    },
+    "9081": {
+      "rechargeMs": 4440
+    },
+    "9146": {
+      "rechargeMs": 4320
+    },
+    "9147": {
+      "rechargeMs": 21082
+    },
+    "62608": {
+      "rechargeMs": 17036
+    },
+    "62648": {
+      "rechargeMs": 21438
+    },
+    "62668": {
+      "rechargeMs": 8358
+    },
+    "72978": {
+      "rechargeMs": 6558
+    },
+    "73094": {
+      "rechargeMs": 8718
+    },
+    "73132": {
+      "rechargeMs": 15880
+    }
+  },
+  "opener": [
+    {
+      "skill": 73132
+    },
+    {
+      "skill": 72940
+    },
+    {
+      "skill": 72978
+    },
+    {
+      "skill": 73094
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 62648
+    },
+    {
+      "skill": 62608
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 62668
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 9137
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62648
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 62608
+    },
+    {
+      "skill": 73132
+    },
+    {
+      "skill": 73094
+    },
+    {
+      "skill": 62668
+    },
+    {
+      "skill": 72978
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 72940
+    },
+    {
+      "skill": 9168
+    },
+    {
+      "skill": 62603
+    },
+    {
+      "skill": 9137,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73055,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

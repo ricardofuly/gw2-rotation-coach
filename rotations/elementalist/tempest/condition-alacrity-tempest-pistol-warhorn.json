@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Tempest (Pistol & Warhorn)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/l7iC-20260426-121653_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199338
+  },
+  "skills": {
+    "5542": {
+      "rechargeMs": 11132
+    },
+    "5571": {
+      "rechargeMs": 12639
+    },
+    "29453": {
+      "rechargeMs": 20157
+    },
+    "29533": {
+      "rechargeMs": 23878
+    },
+    "30336": {
+      "rechargeMs": 24006
+    },
+    "71842": {
+      "rechargeMs": 8275
+    },
+    "71935": {
+      "rechargeMs": 11279
+    },
+    "71940": {
+      "rechargeMs": 9081
+    },
+    "72032": {
+      "rechargeMs": 4450
+    }
+  },
+  "opener": [
+    {
+      "skill": 29453
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 72033
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 71929
+    },
+    {
+      "skill": 71929
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30795
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 29453
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 71857
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 71966
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 71893,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71929,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 72033,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

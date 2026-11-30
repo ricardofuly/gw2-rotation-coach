@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Herald (Staff / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 52,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/RBcU-20250211-234906_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 175086
+  },
+  "skills": {
+    "27074": {
+      "rechargeMs": 12996
+    },
+    "28472": {
+      "rechargeMs": 13002
+    }
+  },
+  "opener": [
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    }
+  ],
+  "priority": [
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 26644
+    },
+    {
+      "skill": 27014
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 28085
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 28379
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

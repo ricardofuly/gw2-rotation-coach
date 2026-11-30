@@ -1,0 +1,191 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Evoker (Toad - Scepter & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 80,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/tFzd-20260415-200807_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198957
+  },
+  "skills": {
+    "5529": {
+      "rechargeMs": 12879
+    },
+    "5557": {
+      "rechargeMs": 13399
+    },
+    "5690": {
+      "rechargeMs": 13557
+    },
+    "5691": {
+      "rechargeMs": 10239
+    },
+    "5692": {
+      "rechargeMs": 4638
+    },
+    "5696": {
+      "rechargeMs": 13558
+    },
+    "76711": {
+      "rechargeMs": 15285
+    },
+    "76841": {
+      "rechargeMs": 50639
+    }
+  },
+  "opener": [
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5696
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 76707
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 5693
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5692
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76841
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 76711
+    },
+    {
+      "skill": 5696
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5695
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5538
+    },
+    {
+      "skill": 5510
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 76707
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5693,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5526,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

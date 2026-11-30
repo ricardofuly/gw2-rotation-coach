@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Daredevil (Dagger / Dagger)",
+    "profession": "Thief",
+    "eliteSpec": 7,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/rEBS-20260729-170335_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "13026": {
+      "rechargeMs": 24754
+    },
+    "13028": {
+      "rechargeMs": 20235
+    },
+    "13037": {
+      "rechargeMs": 24124
+    },
+    "30400": {
+      "rechargeMs": 16756
+    }
+  },
+  "opener": [
+    {
+      "skill": 13028
+    },
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 13006
+    },
+    {
+      "skill": 13006
+    },
+    {
+      "skill": 13004
+    },
+    {
+      "skill": 13006
+    },
+    {
+      "skill": 13004
+    },
+    {
+      "skill": 30400
+    },
+    {
+      "skill": 13006
+    }
+  ],
+  "priority": [
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 13028
+    },
+    {
+      "skill": 30400
+    },
+    {
+      "skill": 13006
+    },
+    {
+      "skill": 13004,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

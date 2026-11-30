@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Deadeye (Axe & Pistol / Dagger)",
+    "profession": "Thief",
+    "eliteSpec": 58,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/zqaM-20260728-021725_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "41158": {
+      "rechargeMs": 16758
+    }
+  },
+  "opener": [
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 41158
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 41372
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 41372
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 71967
+    }
+  ],
+  "priority": [
+    {
+      "skill": 45088
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 41158
+    },
+    {
+      "skill": 45508
+    },
+    {
+      "skill": 41372
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 13097
+    },
+    {
+      "skill": 71967,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 13004,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

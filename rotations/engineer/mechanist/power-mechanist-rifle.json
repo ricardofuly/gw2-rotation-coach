@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Mechanist (Rifle)",
+    "profession": "Engineer",
+    "eliteSpec": 70,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/1ThW-20261110-142105_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210144
+  },
+  "skills": {
+    "6004": {
+      "rechargeMs": 7878
+    },
+    "6005": {
+      "rechargeMs": 16204
+    },
+    "6153": {
+      "rechargeMs": 5262
+    },
+    "6154": {
+      "rechargeMs": 438
+    },
+    "63095": {
+      "rechargeMs": 72602
+    }
+  },
+  "opener": [
+    {
+      "skill": 6004
+    },
+    {
+      "skill": 6153
+    },
+    {
+      "skill": 6005
+    },
+    {
+      "skill": 6154
+    },
+    {
+      "skill": 6154
+    },
+    {
+      "skill": 6153
+    },
+    {
+      "skill": 6003
+    },
+    {
+      "skill": 6004
+    },
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 6003
+    }
+  ],
+  "priority": [
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 6005
+    },
+    {
+      "skill": 6004
+    },
+    {
+      "skill": 6153
+    },
+    {
+      "skill": 6154
+    },
+    {
+      "skill": 6003,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

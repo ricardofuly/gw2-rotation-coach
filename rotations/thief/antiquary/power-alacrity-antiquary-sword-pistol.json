@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Antiquary (Sword & Pistol)",
+    "profession": "Thief",
+    "eliteSpec": 77,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Le7p-20261122-124655_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "76725": {
+      "rechargeMs": 1918
+    },
+    "77230": {
+      "rechargeMs": 12316
+    },
+    "77255": {
+      "rechargeMs": 41398
+    },
+    "77397": {
+      "rechargeMs": 20956
+    }
+  },
+  "opener": [
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 76816
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 80244
+    },
+    {
+      "skill": 80244
+    },
+    {
+      "skill": 80244
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 80244
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 77230
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 76895
+    },
+    {
+      "skill": 80244
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 76816
+    },
+    {
+      "skill": 13009,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Specter (Spear / Spear)",
+    "profession": "Thief",
+    "eliteSpec": 71,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/iErd-20260507-135724_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199694
+  },
+  "skills": {
+    "13026": {
+      "rechargeMs": 24616
+    },
+    "13037": {
+      "rechargeMs": 24157
+    },
+    "63276": {
+      "rechargeMs": 16636
+    }
+  },
+  "opener": [
+    {
+      "skill": 72986
+    },
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 72986
+    },
+    {
+      "skill": 72927
+    }
+  ],
+  "priority": [
+    {
+      "skill": 13026
+    },
+    {
+      "skill": 13037
+    },
+    {
+      "skill": 63276
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 73041
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Holosmith (Sword & Pistol / Shield)",
+    "profession": "Engineer",
+    "eliteSpec": 57,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/6NU9-20260414-214648_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "5830": {
+      "rechargeMs": 17116
+    },
+    "42009": {
+      "rechargeMs": 51559
+    },
+    "42842": {
+      "rechargeMs": 25764
+    },
+    "43739": {
+      "rechargeMs": 20766
+    },
+    "44110": {
+      "rechargeMs": 4516
+    }
+  },
+  "opener": [
+    {
+      "skill": 42842
+    },
+    {
+      "skill": 44110
+    },
+    {
+      "skill": 5831
+    },
+    {
+      "skill": 42938
+    },
+    {
+      "skill": 43739
+    },
+    {
+      "skill": 42009
+    },
+    {
+      "skill": 43476
+    },
+    {
+      "skill": 44110
+    }
+  ],
+  "priority": [
+    {
+      "skill": 42009
+    },
+    {
+      "skill": 42842
+    },
+    {
+      "skill": 43739
+    },
+    {
+      "skill": 5830
+    },
+    {
+      "skill": 5831
+    },
+    {
+      "skill": 40160
+    },
+    {
+      "skill": 44110
+    },
+    {
+      "skill": 42938
+    },
+    {
+      "skill": 43476,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

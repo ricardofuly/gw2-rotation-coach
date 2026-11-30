@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Mechanist (One Kit - Pistol & Pistol)",
+    "profession": "Engineer",
+    "eliteSpec": 70,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/31hk-20260517-004041_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 200764
+  },
+  "skills": {
+    "5828": {
+      "rechargeMs": 7371
+    },
+    "5829": {
+      "rechargeMs": 10000
+    },
+    "5830": {
+      "rechargeMs": 16566
+    },
+    "5831": {
+      "rechargeMs": 10201
+    },
+    "63095": {
+      "rechargeMs": 72518
+    }
+  },
+  "opener": [
+    {
+      "skill": 5829
+    },
+    {
+      "skill": 5831
+    },
+    {
+      "skill": 5828
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 5830
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5827
+    },
+    {
+      "skill": 5828
+    },
+    {
+      "skill": 5812
+    }
+  ],
+  "priority": [
+    {
+      "skill": 63095
+    },
+    {
+      "skill": 5830
+    },
+    {
+      "skill": 5831
+    },
+    {
+      "skill": 5829
+    },
+    {
+      "skill": 5828
+    },
+    {
+      "skill": 5812
+    },
+    {
+      "skill": 5827,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

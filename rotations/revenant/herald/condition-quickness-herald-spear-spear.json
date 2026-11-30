@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Quickness Herald (Spear / Spear)",
+    "profession": "Revenant",
+    "eliteSpec": 52,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/GGnC-20260415-120411_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 198816
+  },
+  "skills": {
+    "72954": {
+      "rechargeMs": 12947
+    },
+    "72972": {
+      "rechargeMs": 5325
+    }
+  },
+  "opener": [
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 72954
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 28287
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 72972
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    }
+  ],
+  "priority": [
+    {
+      "skill": 72954
+    },
+    {
+      "skill": 72938
+    },
+    {
+      "skill": 72972
+    },
+    {
+      "skill": 28287
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 26644
+    },
+    {
+      "skill": 27014
+    },
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 28085
+    },
+    {
+      "skill": 28379
+    },
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 73015,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Luminary (Longbow / Greatsword)",
+    "profession": "Guardian",
+    "eliteSpec": 81,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/xt1z-20260417-213929_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "9080": {
+      "rechargeMs": 7766
+    },
+    "9081": {
+      "rechargeMs": 7517
+    },
+    "9146": {
+      "rechargeMs": 9242
+    },
+    "9147": {
+      "rechargeMs": 16960
+    },
+    "29789": {
+      "rechargeMs": 10434
+    },
+    "76687": {
+      "rechargeMs": 49363
+    },
+    "76813": {
+      "rechargeMs": 16159
+    },
+    "77073": {
+      "rechargeMs": 6084
+    },
+    "78604": {
+      "rechargeMs": 24361
+    },
+    "78837": {
+      "rechargeMs": 16118
+    }
+  },
+  "opener": [
+    {
+      "skill": 76687
+    },
+    {
+      "skill": 77078
+    },
+    {
+      "skill": 78837
+    },
+    {
+      "skill": 78604
+    },
+    {
+      "skill": 76813
+    },
+    {
+      "skill": 30471
+    },
+    {
+      "skill": 30229
+    },
+    {
+      "skill": 29789
+    },
+    {
+      "skill": 30628
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 9137
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9137
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76687
+    },
+    {
+      "skill": 78358
+    },
+    {
+      "skill": 78604
+    },
+    {
+      "skill": 30628
+    },
+    {
+      "skill": 9147
+    },
+    {
+      "skill": 76813
+    },
+    {
+      "skill": 78837
+    },
+    {
+      "skill": 29789
+    },
+    {
+      "skill": 29630
+    },
+    {
+      "skill": 9146
+    },
+    {
+      "skill": 9080
+    },
+    {
+      "skill": 9081
+    },
+    {
+      "skill": 77073
+    },
+    {
+      "skill": 30229
+    },
+    {
+      "skill": 77078
+    },
+    {
+      "skill": 9137,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 30471,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

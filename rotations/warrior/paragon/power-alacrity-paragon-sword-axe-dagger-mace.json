@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Paragon (Sword & Axe / Dagger & Mace)",
+    "profession": "Warrior",
+    "eliteSpec": 74,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/1yeB-20260720-143534_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204132
+  },
+  "skills": {
+    "14404": {
+      "rechargeMs": 16117
+    },
+    "14410": {
+      "rechargeMs": 41
+    },
+    "14415": {
+      "rechargeMs": 14999
+    },
+    "14518": {
+      "rechargeMs": 884
+    },
+    "69297": {
+      "rechargeMs": 7233
+    },
+    "77342": {
+      "rechargeMs": 7283
+    }
+  },
+  "opener": [
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 42745
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 14418
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 14399
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 76782
+    },
+    {
+      "skill": 77342
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 42745
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 44937
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14355
+    },
+    {
+      "skill": 14516
+    },
+    {
+      "skill": 14404
+    },
+    {
+      "skill": 14399
+    },
+    {
+      "skill": 76782
+    },
+    {
+      "skill": 14415
+    },
+    {
+      "skill": 14418
+    },
+    {
+      "skill": 44937
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 77342
+    },
+    {
+      "skill": 69297
+    },
+    {
+      "skill": 14518
+    },
+    {
+      "skill": 14410
+    },
+    {
+      "skill": 42745,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 14364,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

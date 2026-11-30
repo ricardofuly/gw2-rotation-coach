@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Renegade (Shortbow / Mace & Axe)",
+    "profession": "Revenant",
+    "eliteSpec": 63,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/7Bjb-20260419-002133_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "40485": {
+      "rechargeMs": 8596
+    },
+    "43993": {
+      "rechargeMs": 7676
+    },
+    "45537": {
+      "rechargeMs": 16203
+    }
+  },
+  "opener": [
+    {
+      "skill": 27964
+    },
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 45537
+    },
+    {
+      "skill": 28409
+    },
+    {
+      "skill": 28357
+    },
+    {
+      "skill": 40175
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 43993
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 41829
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40175
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40497
+    },
+    {
+      "skill": 40175
+    }
+  ],
+  "priority": [
+    {
+      "skill": 45537
+    },
+    {
+      "skill": 28409
+    },
+    {
+      "skill": 42836
+    },
+    {
+      "skill": 41820
+    },
+    {
+      "skill": 40485
+    },
+    {
+      "skill": 27964
+    },
+    {
+      "skill": 43993
+    },
+    {
+      "skill": 41829
+    },
+    {
+      "skill": 28357
+    },
+    {
+      "skill": 40175
+    },
+    {
+      "skill": 28287
+    },
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 40497,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 27066,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

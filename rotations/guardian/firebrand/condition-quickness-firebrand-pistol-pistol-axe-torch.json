@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Quickness Firebrand (Pistol & Pistol / Axe & Torch)",
+    "profession": "Guardian",
+    "eliteSpec": 62,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/kWeC-20261118-162806_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "9104": {
+      "rechargeMs": 3722
+    },
+    "71817": {
+      "rechargeMs": 16842
+    },
+    "71987": {
+      "rechargeMs": 10078
+    }
+  },
+  "opener": [
+    {
+      "skill": 71987
+    },
+    {
+      "skill": 45047
+    },
+    {
+      "skill": 40624
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 44364
+    },
+    {
+      "skill": 41380
+    },
+    {
+      "skill": 45402
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 44364
+    },
+    {
+      "skill": 41380
+    },
+    {
+      "skill": 40624
+    }
+  ],
+  "priority": [
+    {
+      "skill": 71817
+    },
+    {
+      "skill": 9088
+    },
+    {
+      "skill": 45402
+    },
+    {
+      "skill": 71987
+    },
+    {
+      "skill": 40624
+    },
+    {
+      "skill": 71968
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 71918
+    },
+    {
+      "skill": 44364
+    },
+    {
+      "skill": 41380
+    },
+    {
+      "skill": 72031,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 45047,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

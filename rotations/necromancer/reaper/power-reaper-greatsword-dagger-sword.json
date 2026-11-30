@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Reaper (Greatsword / Dagger & Sword)",
+    "profession": "Necromancer",
+    "eliteSpec": 34,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Xhoy-20260802-073456_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204489
+  },
+  "skills": {
+    "10546": {
+      "rechargeMs": 20643
+    },
+    "10607": {
+      "rechargeMs": 20646
+    },
+    "29414": {
+      "rechargeMs": 16245
+    },
+    "29855": {
+      "rechargeMs": 17123
+    },
+    "30163": {
+      "rechargeMs": 1118
+    },
+    "30504": {
+      "rechargeMs": 20197
+    },
+    "30557": {
+      "rechargeMs": 19007
+    },
+    "30825": {
+      "rechargeMs": 4309
+    }
+  },
+  "opener": [
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 29414
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 69302
+    },
+    {
+      "skill": 10702
+    },
+    {
+      "skill": 30792
+    },
+    {
+      "skill": 30825
+    },
+    {
+      "skill": 29442
+    },
+    {
+      "skill": 29458
+    },
+    {
+      "skill": 30278
+    },
+    {
+      "skill": 29442
+    },
+    {
+      "skill": 29458
+    },
+    {
+      "skill": 30278
+    },
+    {
+      "skill": 30825
+    },
+    {
+      "skill": 30504
+    },
+    {
+      "skill": 29442
+    }
+  ],
+  "priority": [
+    {
+      "skill": 29740
+    },
+    {
+      "skill": 10607
+    },
+    {
+      "skill": 10546
+    },
+    {
+      "skill": 30504
+    },
+    {
+      "skill": 71998
+    },
+    {
+      "skill": 30557
+    },
+    {
+      "skill": 29855
+    },
+    {
+      "skill": 29414
+    },
+    {
+      "skill": 71813
+    },
+    {
+      "skill": 10529
+    },
+    {
+      "skill": 30792
+    },
+    {
+      "skill": 30860
+    },
+    {
+      "skill": 69302
+    },
+    {
+      "skill": 30825
+    },
+    {
+      "skill": 30163
+    },
+    {
+      "skill": 29442,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 29458,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 30278,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 10702,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 29705,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

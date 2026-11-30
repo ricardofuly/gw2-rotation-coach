@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Troubadour (Spear / Dagger & Sword)",
+    "profession": "Mesmer",
+    "eliteSpec": 73,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Kc4q-20260429-234602_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199694
+  },
+  "skills": {
+    "10174": {
+      "rechargeMs": 10522
+    },
+    "62560": {
+      "rechargeMs": 4525
+    },
+    "62607": {
+      "rechargeMs": 10120
+    },
+    "72946": {
+      "rechargeMs": 10250
+    },
+    "73093": {
+      "rechargeMs": 1236
+    },
+    "73152": {
+      "rechargeMs": 8889
+    },
+    "76552": {
+      "rechargeMs": 10232
+    },
+    "76746": {
+      "rechargeMs": 16602
+    },
+    "76850": {
+      "rechargeMs": 16151
+    },
+    "76931": {
+      "rechargeMs": 29634
+    },
+    "77066": {
+      "rechargeMs": 16523
+    },
+    "77077": {
+      "rechargeMs": 20678
+    },
+    "77079": {
+      "rechargeMs": 20764
+    }
+  },
+  "opener": [
+    {
+      "skill": 10174
+    },
+    {
+      "skill": 77077
+    },
+    {
+      "skill": 62560
+    },
+    {
+      "skill": 76552
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 76746
+    },
+    {
+      "skill": 77066
+    },
+    {
+      "skill": 73154
+    },
+    {
+      "skill": 73152
+    },
+    {
+      "skill": 77079
+    },
+    {
+      "skill": 76931
+    },
+    {
+      "skill": 73154
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 72957
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 73154
+    }
+  ],
+  "priority": [
+    {
+      "skill": 76931
+    },
+    {
+      "skill": 77079
+    },
+    {
+      "skill": 77077
+    },
+    {
+      "skill": 72957
+    },
+    {
+      "skill": 76746
+    },
+    {
+      "skill": 77066
+    },
+    {
+      "skill": 76850
+    },
+    {
+      "skill": 10174
+    },
+    {
+      "skill": 72946
+    },
+    {
+      "skill": 76552
+    },
+    {
+      "skill": 62607
+    },
+    {
+      "skill": 73152
+    },
+    {
+      "skill": 62560
+    },
+    {
+      "skill": 73093
+    },
+    {
+      "skill": 62510,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 73154,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

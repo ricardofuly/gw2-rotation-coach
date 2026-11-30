@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Willbender (Holy Reckoning - Pistol & Pistol / Axe & Torch)",
+    "profession": "Guardian",
+    "eliteSpec": 65,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/H6Nq-20261117-134837_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210477
+  },
+  "skills": {
+    "9104": {
+      "rechargeMs": 2480
+    },
+    "9187": {
+      "rechargeMs": 16684
+    },
+    "62565": {
+      "rechargeMs": 13080
+    },
+    "62668": {
+      "rechargeMs": 8200
+    },
+    "71987": {
+      "rechargeMs": 9996
+    }
+  },
+  "opener": [
+    {
+      "skill": 62668
+    },
+    {
+      "skill": 9187
+    },
+    {
+      "skill": 71987
+    },
+    {
+      "skill": 71918
+    },
+    {
+      "skill": 71968
+    },
+    {
+      "skill": 71918
+    },
+    {
+      "skill": 40624
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 62603
+    },
+    {
+      "skill": 62565
+    },
+    {
+      "skill": 45402
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 62668
+    },
+    {
+      "skill": 9088
+    }
+  ],
+  "priority": [
+    {
+      "skill": 62648
+    },
+    {
+      "skill": 71817
+    },
+    {
+      "skill": 9187
+    },
+    {
+      "skill": 9088
+    },
+    {
+      "skill": 62565
+    },
+    {
+      "skill": 45402
+    },
+    {
+      "skill": 71987
+    },
+    {
+      "skill": 62668
+    },
+    {
+      "skill": 40624
+    },
+    {
+      "skill": 71968
+    },
+    {
+      "skill": 9104
+    },
+    {
+      "skill": 71918
+    },
+    {
+      "skill": 62603
+    },
+    {
+      "skill": 72031,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 45047,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

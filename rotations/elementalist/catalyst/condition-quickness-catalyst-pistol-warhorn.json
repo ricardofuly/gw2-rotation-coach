@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Quickness Catalyst (Pistol & Warhorn)",
+    "profession": "Elementalist",
+    "eliteSpec": 67,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/CO8r-20260504-165413_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199694
+  },
+  "skills": {
+    "5542": {
+      "rechargeMs": 10201
+    },
+    "5571": {
+      "rechargeMs": 12725
+    },
+    "29453": {
+      "rechargeMs": 27160
+    },
+    "29533": {
+      "rechargeMs": 26159
+    },
+    "30336": {
+      "rechargeMs": 27160
+    },
+    "30864": {
+      "rechargeMs": 27080
+    },
+    "62723": {
+      "rechargeMs": 13321
+    },
+    "62813": {
+      "rechargeMs": 12161
+    },
+    "62837": {
+      "rechargeMs": 13238
+    },
+    "62940": {
+      "rechargeMs": 13203
+    },
+    "71828": {
+      "rechargeMs": 4442
+    },
+    "72032": {
+      "rechargeMs": 4441
+    }
+  },
+  "opener": [
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 71966
+    },
+    {
+      "skill": 62940
+    },
+    {
+      "skill": 30008
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 72033
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 62723
+    },
+    {
+      "skill": 30864
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 62837
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 29453
+    },
+    {
+      "skill": 71893
+    },
+    {
+      "skill": 71893
+    }
+  ],
+  "priority": [
+    {
+      "skill": 29453
+    },
+    {
+      "skill": 30336
+    },
+    {
+      "skill": 30864
+    },
+    {
+      "skill": 29533
+    },
+    {
+      "skill": 30008
+    },
+    {
+      "skill": 30795
+    },
+    {
+      "skill": 71935
+    },
+    {
+      "skill": 62723
+    },
+    {
+      "skill": 62837
+    },
+    {
+      "skill": 62940
+    },
+    {
+      "skill": 5571
+    },
+    {
+      "skill": 62813
+    },
+    {
+      "skill": 71842
+    },
+    {
+      "skill": 71940
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 71966
+    },
+    {
+      "skill": 72028
+    },
+    {
+      "skill": 71828
+    },
+    {
+      "skill": 72032
+    },
+    {
+      "skill": 5493
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 71893,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71929,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 71904,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 72033,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Alacrity Renegade (Greatsword / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 63,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/JsiJ-20260723-000202_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 204407
+  },
+  "skills": {
+    "40485": {
+      "rechargeMs": 9437
+    },
+    "42836": {
+      "rechargeMs": 12878
+    },
+    "45537": {
+      "rechargeMs": 16119
+    },
+    "62895": {
+      "rechargeMs": 6521
+    },
+    "62929": {
+      "rechargeMs": 12919
+    }
+  },
+  "opener": [
+    {
+      "skill": 62929
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 42836
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    }
+  ],
+  "priority": [
+    {
+      "skill": 45537
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 62929
+    },
+    {
+      "skill": 42836
+    },
+    {
+      "skill": 40485
+    },
+    {
+      "skill": 62895
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 62692
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 62913,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

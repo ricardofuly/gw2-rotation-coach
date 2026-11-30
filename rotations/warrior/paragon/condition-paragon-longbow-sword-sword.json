@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Paragon (Longbow / Sword & Sword)",
+    "profession": "Warrior",
+    "eliteSpec": 74,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/TSpr-20261119-061256_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "14355": {
+      "rechargeMs": 24474
+    },
+    "14404": {
+      "rechargeMs": 15984
+    },
+    "14479": {
+      "rechargeMs": 16236
+    },
+    "14498": {
+      "rechargeMs": 10034
+    },
+    "14504": {
+      "rechargeMs": 16884
+    },
+    "14519": {
+      "rechargeMs": 1236
+    },
+    "80247": {
+      "rechargeMs": 8190
+    },
+    "80252": {
+      "rechargeMs": 572
+    }
+  },
+  "opener": [
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 14504
+    },
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 14498
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 14355
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    },
+    {
+      "skill": 14364
+    }
+  ],
+  "priority": [
+    {
+      "skill": 14355
+    },
+    {
+      "skill": 14504
+    },
+    {
+      "skill": 14479
+    },
+    {
+      "skill": 14404
+    },
+    {
+      "skill": 14498
+    },
+    {
+      "skill": 80247
+    },
+    {
+      "skill": 42803
+    },
+    {
+      "skill": 14519
+    },
+    {
+      "skill": 14381
+    },
+    {
+      "skill": 80252
+    },
+    {
+      "skill": 14505
+    },
+    {
+      "skill": 14364,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

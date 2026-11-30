@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Herald (Greatsword / Sword & Sword)",
+    "profession": "Revenant",
+    "eliteSpec": 52,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/b5fG-20250214-121250_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 175241
+  },
+  "skills": {
+    "62895": {
+      "rechargeMs": 6595
+    },
+    "62929": {
+      "rechargeMs": 12997
+    }
+  },
+  "opener": [
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 62913
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    },
+    {
+      "skill": 29057
+    }
+  ],
+  "priority": [
+    {
+      "skill": 51696
+    },
+    {
+      "skill": 28472
+    },
+    {
+      "skill": 27074
+    },
+    {
+      "skill": 62929
+    },
+    {
+      "skill": 62895
+    },
+    {
+      "skill": 29233
+    },
+    {
+      "skill": 62692
+    },
+    {
+      "skill": 26644
+    },
+    {
+      "skill": 27014
+    },
+    {
+      "skill": 27107
+    },
+    {
+      "skill": 27760
+    },
+    {
+      "skill": 28134
+    },
+    {
+      "skill": 28085
+    },
+    {
+      "skill": 28379
+    },
+    {
+      "skill": 29371
+    },
+    {
+      "skill": 29057,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 62913,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

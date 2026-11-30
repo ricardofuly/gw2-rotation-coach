@@ -1,0 +1,149 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Tempest (Scepter & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/aDHa-20260417-044805_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199026
+  },
+  "skills": {
+    "5529": {
+      "rechargeMs": 6790
+    },
+    "5557": {
+      "rechargeMs": 15166
+    },
+    "5561": {
+      "rechargeMs": 3306
+    },
+    "5690": {
+      "rechargeMs": 14885
+    },
+    "30662": {
+      "rechargeMs": 22366
+    }
+  },
+  "opener": [
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5526
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5500
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5526
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5696
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5526,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5500,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Scourge (Scepter & Torch / Pistol)",
+    "profession": "Necromancer",
+    "eliteSpec": 60,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Aaay-20261114-145330_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210361
+  },
+  "skills": {
+    "10532": {
+      "rechargeMs": 9284
+    },
+    "10549": {
+      "rechargeMs": 49190
+    },
+    "10622": {
+      "rechargeMs": 35120
+    },
+    "40813": {
+      "rechargeMs": 3510
+    },
+    "43448": {
+      "rechargeMs": 6924
+    },
+    "44296": {
+      "rechargeMs": 16998
+    },
+    "45846": {
+      "rechargeMs": 13566
+    },
+    "62511": {
+      "rechargeMs": 10332
+    }
+  },
+  "opener": [
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 62513
+    },
+    {
+      "skill": 62511
+    },
+    {
+      "skill": 62517
+    },
+    {
+      "skill": 43448
+    },
+    {
+      "skill": 10532
+    },
+    {
+      "skill": 45846
+    },
+    {
+      "skill": 40813
+    },
+    {
+      "skill": 44296
+    },
+    {
+      "skill": 10622
+    },
+    {
+      "skill": 44428
+    },
+    {
+      "skill": 10549
+    },
+    {
+      "skill": 10698
+    },
+    {
+      "skill": 40813
+    },
+    {
+      "skill": 10698
+    },
+    {
+      "skill": 43448
+    }
+  ],
+  "priority": [
+    {
+      "skill": 10549
+    },
+    {
+      "skill": 10622
+    },
+    {
+      "skill": 44296
+    },
+    {
+      "skill": 44428
+    },
+    {
+      "skill": 45846
+    },
+    {
+      "skill": 62511
+    },
+    {
+      "skill": 10532
+    },
+    {
+      "skill": 43448
+    },
+    {
+      "skill": 62513
+    },
+    {
+      "skill": 40813
+    },
+    {
+      "skill": 10544
+    },
+    {
+      "skill": 44946
+    },
+    {
+      "skill": 62517,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 10698,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

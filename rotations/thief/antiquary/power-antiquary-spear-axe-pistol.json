@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Antiquary (Spear / Axe & Pistol)",
+    "profession": "Thief",
+    "eliteSpec": 77,
+    "role": "power-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/Vgit-20261119-161253_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210545
+  },
+  "skills": {
+    "13046": {
+      "rechargeMs": 6682
+    },
+    "76725": {
+      "rechargeMs": 878
+    },
+    "77230": {
+      "rechargeMs": 12082
+    },
+    "77255": {
+      "rechargeMs": 41676
+    },
+    "77397": {
+      "rechargeMs": 20440
+    }
+  },
+  "opener": [
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 71967
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 77230
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 76582
+    }
+  ],
+  "priority": [
+    {
+      "skill": 77255
+    },
+    {
+      "skill": 77397
+    },
+    {
+      "skill": 77230
+    },
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 76895
+    },
+    {
+      "skill": 76725
+    },
+    {
+      "skill": 72927
+    },
+    {
+      "skill": 71852
+    },
+    {
+      "skill": 71965
+    },
+    {
+      "skill": 76582
+    },
+    {
+      "skill": 77192
+    },
+    {
+      "skill": 73041
+    },
+    {
+      "skill": 76816
+    },
+    {
+      "skill": 71967,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

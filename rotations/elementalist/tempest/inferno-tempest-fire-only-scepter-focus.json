@@ -1,0 +1,99 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Inferno Tempest (Fire Only - Scepter & Focus)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/qkyI-20261112-133544_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210286
+  },
+  "skills": {
+    "5497": {
+      "rechargeMs": 13560
+    },
+    "5542": {
+      "rechargeMs": 10282
+    },
+    "5675": {
+      "rechargeMs": 6918
+    },
+    "5692": {
+      "rechargeMs": 4596
+    },
+    "30662": {
+      "rechargeMs": 20482
+    }
+  },
+  "opener": [
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5497
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5497
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

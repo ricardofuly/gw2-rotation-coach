@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Inferno Tempest (Scepter & Dagger)",
+    "profession": "Elementalist",
+    "eliteSpec": 48,
+    "role": "condi-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/gLog-20261111-001905_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210232
+  },
+  "skills": {
+    "5529": {
+      "rechargeMs": 16876
+    },
+    "5542": {
+      "rechargeMs": 10762
+    },
+    "5557": {
+      "rechargeMs": 14484
+    },
+    "5561": {
+      "rechargeMs": 3316
+    },
+    "5675": {
+      "rechargeMs": 7120
+    },
+    "5691": {
+      "rechargeMs": 10278
+    },
+    "5692": {
+      "rechargeMs": 4666
+    },
+    "30662": {
+      "rechargeMs": 20116
+    }
+  },
+  "opener": [
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    },
+    {
+      "skill": 5508
+    }
+  ],
+  "priority": [
+    {
+      "skill": 30662
+    },
+    {
+      "skill": 5522
+    },
+    {
+      "skill": 5529
+    },
+    {
+      "skill": 5690
+    },
+    {
+      "skill": 5557
+    },
+    {
+      "skill": 5542
+    },
+    {
+      "skill": 5691
+    },
+    {
+      "skill": 5675
+    },
+    {
+      "skill": 5692
+    },
+    {
+      "skill": 5561
+    },
+    {
+      "skill": 5492
+    },
+    {
+      "skill": 5494
+    },
+    {
+      "skill": 5495
+    },
+    {
+      "skill": 5508,
+      "note": "Auto-attack"
+    },
+    {
+      "skill": 5526,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

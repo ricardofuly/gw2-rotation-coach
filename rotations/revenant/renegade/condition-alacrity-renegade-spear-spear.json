@@ -1,0 +1,120 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Condition Alacrity Renegade (Spear / Spear)",
+    "profession": "Revenant",
+    "eliteSpec": 63,
+    "role": "alac-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/oY3N-20260426-214608_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 199338
+  },
+  "skills": {
+    "40485": {
+      "rechargeMs": 9154
+    },
+    "45537": {
+      "rechargeMs": 16079
+    },
+    "72954": {
+      "rechargeMs": 13007
+    },
+    "72972": {
+      "rechargeMs": 5390
+    }
+  },
+  "opener": [
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 28287
+    },
+    {
+      "skill": 45537
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 72972
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 72972
+    },
+    {
+      "skill": 73015
+    },
+    {
+      "skill": 73015
+    }
+  ],
+  "priority": [
+    {
+      "skill": 45537
+    },
+    {
+      "skill": 42836
+    },
+    {
+      "skill": 72954
+    },
+    {
+      "skill": 40485
+    },
+    {
+      "skill": 72972
+    },
+    {
+      "skill": 28287
+    },
+    {
+      "skill": 73059
+    },
+    {
+      "skill": 28494
+    },
+    {
+      "skill": 73015,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}

@@ -81,6 +81,11 @@ export function SpecPicker({ meta, setMeta, onSkills }: Props) {
         <input value={meta.source ?? ""} maxLength={500}
           onChange={(e) => setMeta({ source: e.target.value || undefined })} />
       </label>
+      <label className="spec-picker__wide">
+        <span>{t("buildCode")}</span>
+        <input value={meta.buildCode ?? ""} maxLength={400} placeholder={t("buildCodePlaceholder")} spellCheck={false}
+          onChange={(e) => setMeta({ buildCode: e.target.value.trim() || undefined })} />
+      </label>
       {loading && <p className="muted" role="status">{t("loadingApi")}</p>}
       {error && (
         <p className="error" role="alert">

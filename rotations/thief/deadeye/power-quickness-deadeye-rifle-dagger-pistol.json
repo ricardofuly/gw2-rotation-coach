@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "meta": {
+    "name": "Power Quickness Deadeye (Rifle / Dagger & Pistol)",
+    "profession": "Thief",
+    "eliteSpec": 58,
+    "role": "quick-dps",
+    "author": "Benchmark draft (Snow Crows log)",
+    "source": "https://dps.report/qjuf-20261117-162446_golem",
+    "updated": "2026-11-30",
+    "gameBuild": 210477
+  },
+  "skills": {
+    "41158": {
+      "rechargeMs": 16838
+    }
+  },
+  "opener": [
+    {
+      "skill": 41158
+    },
+    {
+      "skill": 41372
+    },
+    {
+      "skill": 41372
+    }
+  ],
+  "priority": [
+    {
+      "skill": 13046
+    },
+    {
+      "skill": 41158
+    },
+    {
+      "skill": 45508
+    },
+    {
+      "skill": 41372
+    },
+    {
+      "skill": 13097
+    },
+    {
+      "skill": 13004,
+      "note": "Auto-attack"
+    }
+  ],
+  "phaseRules": {
+    "pauseAfterMs": 3000,
+    "restartOpenerOn": [
+      "afterPause",
+      "newTarget"
+    ]
+  }
+}
