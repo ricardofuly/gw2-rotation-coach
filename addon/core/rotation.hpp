@@ -34,6 +34,7 @@ enum class RestartOn { NewTarget, AfterPause, ExitCombat };
 
 struct Rotation {
   std::string name, profession, role, author;
+  std::string buildCode;  // GW2 build template chat code, may be empty
   std::optional<uint32_t> eliteSpec;
   std::unordered_map<uint32_t, SkillOverride> skills;
   std::vector<Step> opener;

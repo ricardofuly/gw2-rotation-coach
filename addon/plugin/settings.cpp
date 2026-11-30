@@ -24,7 +24,7 @@ std::map<std::string, std::string> Settings::defaultSlotLabels() {
   return {{"weapon1", "1"},     {"weapon2", "2"},     {"weapon3", "3"},     {"weapon4", "4"},
           {"weapon5", "5"},     {"heal", "6"},        {"utility1", "7"},    {"utility2", "8"},
           {"utility3", "9"},    {"elite", "0"},       {"profession1", "F1"}, {"profession2", "F2"},
-          {"profession3", "F3"}, {"profession4", "F4"}, {"profession5", "F5"}};
+          {"profession3", "F3"}, {"profession4", "F4"}, {"profession5", "F5"}, {"swap", "`"}};
 }
 
 Settings loadSettings(const std::filesystem::path& file) {
@@ -40,11 +40,13 @@ Settings loadSettings(const std::filesystem::path& file) {
   get(j, "visible", s.visible); get(j, "hideOutOfCombat", s.hideOutOfCombat);
   get(j, "locked", s.locked); get(j, "debugEvents", s.debugEvents);
   get(j, "soundOnDeviation", s.soundOnDeviation);
+  get(j, "reduceMotion", s.reduceMotion);
+  get(j, "useGameBinds", s.useGameBinds);
   get(j, "language", s.language); get(j, "selectedRotation", s.selectedRotation);
   if (s.language != "en" && s.language != "pt-BR") s.language = "en";
   if (j.contains("slotLabels") && j["slotLabels"].is_object())
     for (const auto& [k, v] : j["slotLabels"].items())
-      if (v.is_string() && s.slotLabels.count(k)) s.slotLabels[k] = v.get<std::string>().substr(0, 12);
+      if (v.is_string() && s.slotLabels.count(k)) s.slotLabels[k] = v.get<std::string>().substr(0, 40);
   if (j.contains("engine")) {
     const json& e = j["engine"];
     get(e, "openerSkipWindow", s.engine.openerSkipWindow);
@@ -67,7 +69,7 @@ bool saveSettings(const Settings& s, const std::filesystem::path& file) {
   json j = {
       {"posX", s.posX}, {"posY", s.posY}, {"scale", s.scale}, {"opacity", s.opacity},
       {"visible", s.visible}, {"hideOutOfCombat", s.hideOutOfCombat}, {"locked", s.locked},
-      {"debugEvents", s.debugEvents}, {"soundOnDeviation", s.soundOnDeviation},
+      {"debugEvents", s.debugEvents}, {"soundOnDeviation", s.soundOnDeviation}, {"reduceMotion", s.reduceMotion}, {"useGameBinds", s.useGameBinds},
       {"language", s.language}, {"selectedRotation", s.selectedRotation}, {"slotLabels", s.slotLabels},
       {"engine", {{"openerSkipWindow", s.engine.openerSkipWindow}, {"maxDeviations", s.engine.maxDeviations},
                   {"previewLength", s.engine.previewLength}, {"deviationFlashMs", s.engine.deviationFlashMs},

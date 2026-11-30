@@ -26,5 +26,7 @@ the ImGui context is shared with Nexus, so versions must match).
   `CBTS_WEAPSWAP` with `DestinationAgent` = new set id (land 4/5, water 0/1).
 - MumbleLink: `api->DataLink_Get(DL_MUMBLE_LINK_IDENTITY)` → `Mumble::Identity*` (`Profession`, `Specialization`).
 - Paths: `api->Paths_GetAddonDirectory("RotationCoach")`. Textures: `api->Textures_GetOrCreateFromURL(id, remote, endpoint)`.
-- Note from prior art (franneck94/GW2_RotaHelper): some non-damaging skills may not reach the local combat
-  stream. To be confirmed in game with the debug event list (Plan 2, Task 5).
+- Confirmed in game (2026-11-29): no skill activations arrive in realtime on either channel (evtc README:
+  animation events are "realtime: no"). LOCAL (chatbox) has damage immediately, with negative Value. SQUAD has
+  damage ~2 s late plus buffs as statechanges 69 BUFFAPPLY / 71 BUFFREMOVE_SINGLE / 72 BUFFREMOVE_ALL (newer than
+  this ArcDPS.h). Casts are therefore inferred from first hits + key presses (Nexus WndProc_Register).

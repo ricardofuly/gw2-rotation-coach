@@ -25,6 +25,8 @@ TEST_CASE("settings round-trip") {
   s.locked = true;
   s.soundOnDeviation = true;
   s.debugEvents = true;
+  s.reduceMotion = true;
+  s.useGameBinds = false;
   s.language = "pt-BR";
   s.selectedRotation = "community/elementalist/weaver/a.json";
   s.slotLabels["weapon1"] = "1";
@@ -41,6 +43,8 @@ TEST_CASE("settings round-trip") {
   CHECK(l.locked);
   CHECK(l.soundOnDeviation);
   CHECK(l.debugEvents);
+  CHECK(l.reduceMotion);
+  CHECK_FALSE(l.useGameBinds);
   CHECK(l.language == "pt-BR");
   CHECK(l.selectedRotation == s.selectedRotation);
   CHECK(l.slotLabels.at("profession1") == "F1");
@@ -55,8 +59,10 @@ TEST_CASE("corrupted settings falls back to defaults") {
   CHECK(l.scale == doctest::Approx(1.0f));
   CHECK(l.engine.previewLength == 4);
   CHECK(l.slotLabels.at("weapon1") == "1");  // defaults include standard key labels
+  CHECK(l.slotLabels.at("swap") == "`");     // GW2 default weapon swap key
   Settings missing = loadSettings(file.parent_path() / "nope.json");
   CHECK(missing.language == "en");
+  CHECK(missing.useGameBinds);  // on by default
   std::ofstream(file, std::ios::trunc) << R"({"scale":"big","engine":{"previewLength":-3}})";
   Settings typed = loadSettings(file);
   CHECK(typed.scale == doctest::Approx(1.0f));

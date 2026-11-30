@@ -16,10 +16,11 @@ class SkillDb : public SkillInfoProvider {
   std::optional<uint32_t> baseRechargeMs(uint32_t skill) const override;
   std::string iconUrl(uint32_t skill) const;
   std::string shortName(uint32_t skill) const;
-  std::string slot(uint32_t skill) const;  // "weapon1"…"profession5", "heal", "elite"; empty if unknown/utility
+  std::string slot(uint32_t skill) const override;  // "weapon1"…"profession5", "heal", "elite"; empty if unknown/utility
+  bool dealsDamage(uint32_t skill) const override;   // API lists a "Damage" fact
 
  private:
-  struct Info { std::string name, icon, slot; std::optional<uint32_t> rechargeMs; };
+  struct Info { std::string name, icon, slot; std::optional<uint32_t> rechargeMs; bool damage = false; };
   void load();
   void save() const;
 

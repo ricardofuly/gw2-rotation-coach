@@ -27,7 +27,7 @@ std::string mapSlot(const std::string& api) {
 }  // namespace
 
 
-SkillDb::SkillDb(fs::path cacheDir, HttpGet get) : file_(cacheDir / "skills.json"), get_(std::move(get)) {
+SkillDb::SkillDb(fs::path cacheDir, HttpGet get) : file_(cacheDir / "skills_v2.json"), get_(std::move(get)) {
   std::error_code ec;
   fs::create_directories(cacheDir, ec);
   load();
@@ -47,6 +47,7 @@ void SkillDb::load() {
     i.name = strField(v, "name");
     i.icon = strField(v, "icon");
     i.slot = strField(v, "slot");
+    i.damage = v.contains("damage") && v["damage"].is_boolean() && v["damage"].get<bool>();
     if (v.contains("rechargeMs") && v["rechargeMs"].is_number_unsigned()) i.rechargeMs = v["rechargeMs"].get<uint32_t>();
     try { skills_[static_cast<uint32_t>(std::stoul(key))] = i; } catch (...) {}
   }
@@ -57,7 +58,7 @@ void SkillDb::save() const {
   {
     std::lock_guard lock(mutex_);
     for (const auto& [id, i] : skills_) {
-      json v = {{"name", i.name}, {"icon", i.icon}, {"slot", i.slot}};
+      json v = {{"name", i.name}, {"icon", i.icon}, {"slot", i.slot}, {"damage", i.damage}};
       if (i.rechargeMs) v["rechargeMs"] = *i.rechargeMs;
       j[std::to_string(id)] = v;
     }
@@ -91,7 +92,8 @@ void SkillDb::ensure(const std::unordered_set<uint32_t>& ids) {
       info.slot = mapSlot(strField(s, "slot"));
       if (s.contains("facts") && s["facts"].is_array())
         for (const auto& f : s["facts"])
-          if (strField(f, "type") == "Recharge" && f.contains("value") && f["value"].is_number())
+          if (strField(f, "type") == "Damage") info.damage = true;
+          else if (strField(f, "type") == "Recharge" && f.contains("value") && f["value"].is_number())
             info.rechargeMs = static_cast<uint32_t>(f["value"].get<double>() * 1000.0);
       skills_[s["id"].get<uint32_t>()] = std::move(info);
       changed = true;
@@ -122,6 +124,12 @@ std::string SkillDb::shortName(uint32_t skill) const {
 }  // namespace rc::plugin
 
 namespace rc::plugin {
+bool SkillDb::dealsDamage(uint32_t skill) const {
+  std::lock_guard lock(mutex_);
+  auto it = skills_.find(skill);
+  return it != skills_.end() && it->second.damage;
+}
+
 std::string SkillDb::slot(uint32_t skill) const {
   std::lock_guard lock(mutex_);
   auto it = skills_.find(skill);

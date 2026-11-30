@@ -240,3 +240,26 @@ TEST_CASE("after a pause the first cast restarts the opener and counts as step o
   CHECK(rec.queue[0] == 2);
   CHECK_FALSE(rec.recentDeviation);
 }
+
+TEST_CASE("recommendation reports how long each queued skill still recharges") {
+  Rotation rot;
+  rot.priority = {{5}, {7}};
+  Rig r(rot);
+  r.cast(5, 0);
+  auto rec = r.at(1000);
+  REQUIRE(rec.readyInMs.size() == rec.queue.size());
+  CHECK(rec.queue[0] == 7);
+  CHECK(rec.readyInMs[0] == 0);
+  for (size_t i = 0; i < rec.queue.size(); ++i)
+    if (rec.queue[i] == 5) CHECK(rec.readyInMs[i] == 7000);
+}
+
+TEST_CASE("recommendation reports opener progress") {
+  Rig r;
+  auto rec = r.at(0);
+  CHECK(rec.openerDone == 0);
+  CHECK(rec.openerTotal == 4);
+  r.cast(1, 100);
+  r.cast(2, 200);
+  CHECK(r.at(300).openerDone == 2);
+}

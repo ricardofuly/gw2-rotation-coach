@@ -14,6 +14,8 @@ struct Settings {
   bool locked = false;
   bool debugEvents = false;
   bool soundOnDeviation = false;
+  bool useGameBinds = true;               // read skill keys from the game/Nexus keybind file at load
+  bool reduceMotion = false;              // static queue: no pulse, slide, pop or shake
   std::string language = "en";            // "en" | "pt-BR"
   std::string selectedRotation;           // path relative to the rotations folder
   std::map<std::string, std::string> slotLabels = defaultSlotLabels();  // slot → key text shown under the icon

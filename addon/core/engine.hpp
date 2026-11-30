@@ -1,6 +1,8 @@
 #pragma once
 #include <unordered_map>
 #include <unordered_set>
+#include <string>
+#include <string_view>
 #include <vector>
 #include "core/cooldowns.hpp"
 #include "core/events.hpp"
@@ -20,7 +22,10 @@ struct EngineConfig {
 enum class Mode { Opener, Priority };
 
 struct Recommendation {
-  std::vector<uint32_t> queue;  // queue[0] = use now
+  std::vector<uint32_t> queue;      // queue[0] = use now
+  std::vector<uint32_t> readyInMs;  // per queue entry: recharge left right now (0 = ready)
+  size_t openerDone = 0, openerTotal = 0;
+  bool needSwap = false;  // queue[0] is a weapon skill of the other weapon set
   Mode mode = Mode::Opener;
   bool paused = false;
   bool recentDeviation = false;
@@ -34,6 +39,9 @@ class RotationEngine {
   RotationEngine& operator=(const RotationEngine&) = delete;
 
   void onEvent(const Event& e);
+  /// A bound key was pressed. Resolves it to the non-damaging rotation skill in that slot (damaging skills
+  /// are detected from their hits) and counts it as used. "swap" toggles the weapon set.
+  std::optional<uint32_t> onSlotPress(std::string_view slot, uint64_t nowMs);
   void tick(uint64_t nowMs);
   Recommendation current(uint64_t nowMs) const;
   void reset();
@@ -41,6 +49,9 @@ class RotationEngine {
 
  private:
   bool isFiller(uint32_t skill) const;  // no recharge → auto-attack/filler
+  bool isNewCast(uint32_t skill, uint64_t t) const;
+  std::string slotOf(uint32_t skill) const;
+  std::optional<int> weaponSetOf(uint32_t skill) const;  // rule condition, else learned from use
   bool pausedAt(uint64_t nowMs) const;
   void restartOpener();
   void handleCast(uint32_t skill, uint64_t t, uint32_t expected);
@@ -52,6 +63,9 @@ class RotationEngine {
   PlayerState state_;
   CooldownTracker cooldowns_;
   std::unordered_set<uint32_t> all_;
+  std::vector<uint32_t> ordered_;               // rotation skills in file order (deterministic key resolution)
+  std::unordered_set<uint32_t> damageSeen_;     // skills observed dealing damage this session
+  std::unordered_map<uint32_t, int> learnedSet_; // weapon skill → weapon set it was used on
 
   Mode mode_ = Mode::Opener;
   size_t cursor_ = 0;

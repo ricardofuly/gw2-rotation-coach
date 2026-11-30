@@ -80,6 +80,7 @@ Rotation parse(const json& j) {
   r.profession = str(meta, "profession", true);
   r.role = str(meta, "role", true);
   r.author = str(meta, "author", false);
+  r.buildCode = str(meta, "buildCode", false);
   const json& spec = req(meta, "eliteSpec");
   if (!spec.is_null()) r.eliteSpec = skillId(spec, "meta.eliteSpec");
 

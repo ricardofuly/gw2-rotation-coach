@@ -102,32 +102,83 @@ TEST_CASE("buff apply on self and remove") {
   CHECK(a.translate(rm, &self, &other)[0].value == 1);
 }
 
-TEST_CASE("direct and condition damage to a foe") {
+TEST_CASE("buff statechanges from current ArcDPS (69/71/72)") {
+  ArcAdapter a;
+  auto e = base(1);
+  e.IsStatechange = kCbtsBuffApply;
+  e.SkillID = kAlacrity;
+  e.Buff = 1;
+  e.Value = 10000;
+  auto r = a.translate(e, &other, &self);  // applied to me
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].kind == EvKind::BuffApply);
+  CHECK(r[0].skillId == kAlacrity);
+  CHECK(a.translate(e, &self, &other).empty());  // I applied it to someone else
+
+  e.IsStatechange = kCbtsBuffRemoveSingle;
+  r = a.translate(e, &self, &other);  // removed from me
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].kind == EvKind::BuffRemove);
+  CHECK(r[0].value == 1);
+
+  e.IsStatechange = kCbtsBuffRemoveAll;
+  r = a.translate(e, &self, &other);
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].value == 0);
+}
+
+TEST_CASE("local channel: direct damage to a foe is a skill hit") {
   ArcAdapter a;
   auto e = base(3);
-  e.SkillID = 5;
-  e.Value = 1234;
+  e.SkillID = 29705;
+  e.Value = -5678;  // the chatbox channel reports damage as negative
   e.IFF = ArcDPS::IFF_FOE;
-  auto r = a.translate(e, &self, &boss);
+  auto r = a.translate(e, &self, &boss, Channel::Local);
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].kind == EvKind::SkillHit);
+  CHECK(r[0].skillId == 29705u);
+  CHECK(r[0].targetId == 300u);
+}
+
+TEST_CASE("local channel: condition ticks are damage, not skill hits") {
+  ArcAdapter a;
+  auto c = base(4);
+  c.SkillID = 736;
+  c.Buff = 1;
+  c.BuffDamage = 225;
+  c.IFF = ArcDPS::IFF_FOE;
+  auto r = a.translate(c, &self, &boss, Channel::Local);
   REQUIRE(r.size() == 1);
   CHECK(r[0].kind == EvKind::DamageToTarget);
-  CHECK(r[0].targetId == 300u);
+}
 
-  auto c = base(4);
-  c.Buff = 1;
-  c.BuffDamage = 50;
-  c.IFF = ArcDPS::IFF_FOE;
-  CHECK(a.translate(c, &self, &boss)[0].kind == EvKind::DamageToTarget);
+TEST_CASE("squad channel ignores damage (it arrives late; local has it first)") {
+  ArcAdapter a;
+  auto e = base(3);
+  e.SkillID = 29705;
+  e.Value = 5678;
+  e.IFF = ArcDPS::IFF_FOE;
+  CHECK(a.translate(e, &self, &boss, Channel::Squad).empty());
+}
+
+TEST_CASE("local channel ignores buffs (squad has them)") {
+  ArcAdapter a;
+  auto e = base(1);
+  e.IsStatechange = kCbtsBuffApply;
+  e.SkillID = kAlacrity;
+  e.Buff = 1;
+  e.Value = 10000;
+  CHECK(a.translate(e, &other, &self, Channel::Local).empty());
 }
 
 TEST_CASE("ignores events from other agents") {
   ArcAdapter a;
   CHECK(a.translate(activation(1, 5, ArcDPS::ACTV_START), &other, nullptr).empty());
   auto e = base(2);
-  e.Value = 99;
+  e.Value = -99;
   e.IFF = ArcDPS::IFF_FOE;
-  CHECK(a.translate(e, &other, &boss).empty());
-  CHECK(a.translate(e, nullptr, nullptr).empty());
+  CHECK(a.translate(e, &other, &boss, Channel::Local).empty());
+  CHECK(a.translate(e, nullptr, nullptr, Channel::Local).empty());
 }
 
 TEST_CASE("readSpec maps profession number to name") {
@@ -150,4 +201,18 @@ TEST_CASE("core spec yields empty eliteSpec") {
   CHECK_FALSE(readSpec(nullptr).has_value());
   Mumble::Identity none{};
   CHECK_FALSE(readSpec(&none).has_value());
+}
+
+TEST_CASE("local channel: entering and leaving combat") {
+  ArcAdapter a;
+  auto e = base(1);
+  e.IsStatechange = ArcDPS::CBTS_ENTERCOMBAT;
+  auto r = a.translate(e, &self, nullptr, Channel::Local);
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].kind == EvKind::CombatEnter);
+  e.IsStatechange = ArcDPS::CBTS_EXITCOMBAT;
+  r = a.translate(e, &self, nullptr, Channel::Local);
+  REQUIRE(r.size() == 1);
+  CHECK(r[0].kind == EvKind::CombatExit);
+  CHECK(a.translate(e, &other, nullptr, Channel::Local).empty());
 }

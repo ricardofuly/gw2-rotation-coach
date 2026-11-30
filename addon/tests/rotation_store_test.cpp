@@ -132,7 +132,7 @@ TEST_CASE("SkillDb fetches only missing ids and uses cache when HTTP fails") {
   std::vector<std::string> calls;
   HttpGet get = [&](const std::string& url) -> std::optional<std::string> {
     calls.push_back(url);
-    return R"([{"id":5,"name":"Flame Uprising","icon":"https://render/5.png","slot":"Weapon_2","facts":[{"type":"Recharge","value":8}]},
+    return R"([{"id":5,"name":"Flame Uprising","icon":"https://render/5.png","slot":"Weapon_2","facts":[{"type":"Recharge","value":8},{"type":"Damage","hit_count":1}]},
                {"id":7,"name":"Searing Slash","icon":"https://render/7.png"}])";
   };
   {
@@ -146,18 +146,21 @@ TEST_CASE("SkillDb fetches only missing ids and uses cache when HTTP fails") {
     CHECK(db.shortName(7) == "Searing Slash");
     CHECK(db.slot(5) == "weapon2");
     CHECK(db.slot(7).empty());
+    CHECK(db.dealsDamage(5));
+    CHECK_FALSE(db.dealsDamage(7));
     db.ensure({5});
     CHECK(calls.size() == 1);  // nothing missing
   }
   SkillDb offline(dir, noHttp());  // loads cache from disk
   offline.ensure({5, 7});
   CHECK(offline.baseRechargeMs(5) == 8000u);
+  CHECK(offline.dealsDamage(5));  // persisted in the cache
   CHECK(offline.shortName(999) == "#999");
 }
 
 TEST_CASE("corrupted skill cache entries do not throw") {
   auto dir = tempDir();
-  write(dir / "skills.json", R"({"5": 3, "6": {"name": 7, "icon": null}, "abc": {}})");
+  write(dir / "skills_v2.json", R"({"5": 3, "6": {"name": 7, "icon": null}, "abc": {}})");
   CHECK_NOTHROW(SkillDb(dir, noHttp()));
   SkillDb db(dir, noHttp());
   CHECK(db.shortName(5) == "#5");

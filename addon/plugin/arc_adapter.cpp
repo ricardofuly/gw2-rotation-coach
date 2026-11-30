@@ -3,7 +3,7 @@
 namespace rc::plugin {
 
 std::vector<Event> ArcAdapter::translate(const ArcDPS::CombatEvent& ev, const ArcDPS::AgentShort* src,
-                                         const ArcDPS::AgentShort* dst) {
+                                         const ArcDPS::AgentShort* dst, Channel channel) {
   std::vector<Event> out;
   if (!src) return out;
   const bool srcSelf = src->IsSelf != 0;
@@ -11,6 +11,28 @@ std::vector<Event> ArcAdapter::translate(const ArcDPS::CombatEvent& ev, const Ar
   auto make = [&](EvKind k, uint32_t skill = 0, int32_t value = 0, uint64_t target = 0) {
     out.push_back(Event{k, ev.Time, skill, value, target});
   };
+
+  if (channel == Channel::Local) {
+    // From the chatbox channel: damage (it arrives first) and our own combat state (squad does not send it).
+    if (ev.IsStatechange == ArcDPS::CBTS_ENTERCOMBAT || ev.IsStatechange == ArcDPS::CBTS_EXITCOMBAT) {
+      if (srcSelf) make(ev.IsStatechange == ArcDPS::CBTS_ENTERCOMBAT ? EvKind::CombatEnter : EvKind::CombatExit);
+      return out;
+    }
+    if (ev.IsStatechange != 0 || ev.IsActivation != 0 || ev.IsBuffRemove != 0) return out;
+    if (!srcSelf || !dst || dstSelf || ev.IFF != ArcDPS::IFF_FOE) return out;
+    if (ev.Buff == 0 && ev.Value != 0) make(EvKind::SkillHit, ev.SkillID, 0, dst->ID);
+    else if (ev.Buff != 0 && ev.BuffDamage != 0) make(EvKind::DamageToTarget, ev.SkillID, 0, dst->ID);
+    return out;
+  }
+
+  if (ev.IsStatechange == kCbtsBuffApply) {
+    if (dstSelf) make(EvKind::BuffApply, ev.SkillID);
+    return out;
+  }
+  if (ev.IsStatechange == kCbtsBuffRemoveSingle || ev.IsStatechange == kCbtsBuffRemoveAll) {
+    if (srcSelf) make(EvKind::BuffRemove, ev.SkillID, ev.IsStatechange == kCbtsBuffRemoveAll ? 0 : 1);
+    return out;
+  }
 
   if (ev.IsStatechange != 0) {
     if (!srcSelf) return out;
@@ -61,9 +83,7 @@ std::vector<Event> ArcAdapter::translate(const ArcDPS::CombatEvent& ev, const Ar
     return out;
   }
 
-  const bool damage = (ev.Buff == 0 && ev.Value > 0) || (ev.Buff != 0 && ev.BuffDamage > 0);
-  if (damage && srcSelf && dst && !dstSelf && ev.IFF == ArcDPS::IFF_FOE) make(EvKind::DamageToTarget, ev.SkillID, 0, dst->ID);
-  return out;
+  return out;  // squad damage is ignored: it duplicates the local channel ~2 s later
 }
 
 }  // namespace rc::plugin

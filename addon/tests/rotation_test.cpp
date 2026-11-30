@@ -38,3 +38,11 @@ TEST_CASE("rejects malformed json without throwing") {
   CHECK(std::holds_alternative<std::string>(parseRotation("{not json")));
   CHECK(std::holds_alternative<std::string>(parseRotation(R"({"formatVersion":1})")));
 }
+
+TEST_CASE("reads the optional build code") {
+  std::string json = testdata("example.json");
+  json.replace(json.find("\"author\""), 8, "\"buildCode\": \"[&DQgnNi0VKh4mDwAA]\", \"author\"");
+  auto r = parseRotation(json);
+  REQUIRE(std::holds_alternative<Rotation>(r));
+  CHECK(std::get<Rotation>(r).buildCode == "[&DQgnNi0VKh4mDwAA]");
+}

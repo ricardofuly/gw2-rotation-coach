@@ -24,8 +24,18 @@ Shows the next skills of a build rotation in real fights, and recalculates the w
 - No damage for a few seconds → the queue fades (paused). Coming back restarts the opener if the rotation asks for it.
 - Going off-script only flashes the queue briefly; the next recommendation always starts from what you actually did.
 
-Known limitation: ArcDPS may not report some non-damaging skills. Turn on **Show combat events (debug)** in the
-options to see what the addon receives.
+### How skills are detected
+
+ArcDPS does not send skill casts to addons during a fight, so the addon combines two sources:
+
+- **Damage** (ArcDPS chatbox channel, immediate): the first hit of a skill counts as using it; further hits within
+  half its recharge are the same cast (wells, multi-hits).
+- **Your keys** (read only, never blocked or sent): for skills that deal no damage — elixirs, entering/leaving
+  shroud, weapon swap. Set **Keys** in the options to match your in-game bindings (Q, F1, Shift+2, M4…).
+  Keys typed in chat are ignored.
+
+Buffs (alacrity), combat state and weapon swaps come from the squad channel (~2 s delay).
+Turn on **Show combat events (debug)** to see what the addon receives.
 
 ## Build
 

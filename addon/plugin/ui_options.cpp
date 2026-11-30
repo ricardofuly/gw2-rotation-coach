@@ -36,6 +36,18 @@ void App::renderOptions() {
         }
         ImGui::EndCombo();
       }
+      // Build template code of the active rotation, to paste in the game's build templates.
+      if (engine_ && !engine_->rotation().buildCode.empty()) {
+        const std::string& code = engine_->rotation().buildCode;
+        ImGui::TextDisabled("%s:", tr("buildCode"));
+        ImGui::SameLine();
+        ImGui::TextUnformatted(code.size() > 48 ? (code.substr(0, 45) + "...").c_str() : code.c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton(tr("copyBuildCode"))) {
+          copyToClipboard(code);
+          status_ = tr("copied");
+        }
+      }
     }
     if (busy_) ImGui::TextDisabled("%s", tr("updating"));
     if (!status_.empty()) {
@@ -96,6 +108,7 @@ void App::renderOptions() {
   // --- Display ---
   ImGui::Separator();
   ImGui::Text("%s", tr("display"));
+  ImGui::TextDisabled("%s", tr(queueStatus_));
   dirty |= ImGui::Checkbox(tr("showQueue"), &settings_.visible);
   ImGui::SliderFloat(tr("scale"), &settings_.scale, 0.5f, 3.0f, "%.2f");
   dirty |= ImGui::IsItemDeactivatedAfterEdit();
@@ -104,21 +117,34 @@ void App::renderOptions() {
   dirty |= ImGui::Checkbox(tr("hideOutOfCombat"), &settings_.hideOutOfCombat);
   dirty |= ImGui::Checkbox(tr("locked"), &settings_.locked);
   dirty |= ImGui::Checkbox(tr("sound"), &settings_.soundOnDeviation);
+  dirty |= ImGui::Checkbox(tr("reduceMotion"), &settings_.reduceMotion);
 
-  // --- Key labels ---
+  // --- Key labels (also the key bindings used to detect skills that deal no damage) ---
+  bool keysChanged = false;
   if (ImGui::CollapsingHeader(tr("keys"))) {
     ImGui::TextWrapped("%s", tr("keysHint"));
+    if (!keysSource_.empty()) ImGui::TextDisabled("%s", keysSource_.c_str());
+    if (ImGui::Button(tr("keysRead"))) {
+      loadGameBinds();
+      keysChanged = true;
+      dirty = true;
+    }
+    ImGui::SameLine();
+    dirty |= ImGui::Checkbox(tr("keysAuto"), &settings_.useGameBinds);
     for (auto& [slot, label] : settings_.slotLabels) {
-      char buf[16];
+      char buf[41];
       std::strncpy(buf, label.c_str(), sizeof buf - 1);
       buf[sizeof buf - 1] = 0;
-      ImGui::SetNextItemWidth(80);
+      ImGui::SetNextItemWidth(160);
       if (ImGui::InputText(slot.c_str(), buf, sizeof buf)) {
         label = buf;
         dirty = true;
+        keysChanged = true;
       }
     }
   }
+
+  if (keysChanged) rebuildKeyMap();
 
   // --- Engine ---
   if (ImGui::CollapsingHeader(tr("engine"))) {
@@ -171,7 +197,14 @@ void App::renderOptions() {
   }
   if (settings_.debugEvents) {
     std::lock_guard lock(m_);
-    ImGui::BeginChild("##rcdebug", ImVec2(0, 200), true);
+    if (ImGui::Button(tr("copyDebug"))) {
+      std::string all;
+      for (auto it = debug_.rbegin(); it != debug_.rend(); ++it) all += *it + '\n';  // oldest first
+      copyToClipboard(all);
+    }
+    ImGui::SameLine();
+    if (ImGui::Button(tr("clearDebug"))) debug_.clear();
+    ImGui::BeginChild("##rcdebug", ImVec2(0, 300), true);
     for (const auto& line : debug_) ImGui::TextUnformatted(line.c_str());
     ImGui::EndChild();
   }

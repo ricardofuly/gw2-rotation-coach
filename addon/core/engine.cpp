@@ -11,6 +11,8 @@ constexpr uint64_t kPreviewCastMs = 1000;  // assumed time per cast when simulat
 // A new foe only counts as a new target once the previous one has not been hit for this long
 // (cleave and adds make consecutive hits alternate between foes).
 constexpr uint64_t kTargetSwitchMs = 1500;
+// Hits of a skill without recharge closer than this are one cast (multi-hit auto-attacks).
+constexpr uint64_t kMinRepeatMs = 250;
 
 bool conditionHolds(const Condition& c, const PlayerState& s, uint64_t now) {
   switch (c.type) {
@@ -60,12 +62,69 @@ std::optional<std::pair<uint32_t, uint64_t>> pickPriority(const Rotation& rot, c
 RotationEngine::RotationEngine(Rotation rotation, const SkillInfoProvider& info, EngineConfig cfg)
     : rotation_(std::move(rotation)), info_(info), cfg_(cfg), cooldowns_(info_, rotation_, cfg.alacrityRate),
       all_(rotation_.allSkills()) {
+  auto add = [this](uint32_t s) {
+    if (std::find(ordered_.begin(), ordered_.end(), s) == ordered_.end()) ordered_.push_back(s);
+  };
+  for (const auto& st : rotation_.opener) add(st.skill);
+  for (const auto& r : rotation_.priority) add(r.skill);
+  for (uint32_t s : all_) add(s);
   reset();
 }
 
 bool RotationEngine::isFiller(uint32_t skill) const {
   auto r = cooldowns_.rechargeMs(skill);
   return !r || *r == 0;
+}
+
+bool RotationEngine::isNewCast(uint32_t skill, uint64_t t) const {
+  auto last = state_.lastCastMs(skill);
+  if (!last || t < *last) return true;
+  auto r = cooldowns_.rechargeMs(skill);
+  const uint64_t threshold = (r && *r > 0) ? *r / 2 : kMinRepeatMs;
+  return t - *last >= threshold;
+}
+
+std::string RotationEngine::slotOf(uint32_t skill) const {
+  auto it = rotation_.skills.find(skill);
+  if (it != rotation_.skills.end() && !it->second.slot.empty()) return it->second.slot;
+  return info_.slot(skill);
+}
+
+std::optional<int> RotationEngine::weaponSetOf(uint32_t skill) const {
+  for (const Rule& rule : rotation_.priority)
+    if (rule.skill == skill)
+      for (const Condition& c : rule.when)
+        if (c.type == CondType::WeaponSet) return c.set;
+  auto it = learnedSet_.find(skill);
+  if (it != learnedSet_.end()) return it->second;
+  return std::nullopt;
+}
+
+std::optional<uint32_t> RotationEngine::onSlotPress(std::string_view slot, uint64_t nowMs) {
+  if (slot == "swap") {
+    onEvent(Event{EvKind::WeaponSwap, nowMs, 0, 3 - state_.weaponSet()});
+    return std::nullopt;
+  }
+  std::vector<uint32_t> candidates;
+  for (uint32_t s : ordered_)
+    if (slotOf(s) == slot && !info_.dealsDamage(s) && !damageSeen_.count(s) && cooldowns_.ready(s, nowMs))
+      candidates.push_back(s);
+  if (candidates.empty()) return std::nullopt;
+
+  // What the queue expects next; else a priority rule whose conditions hold right now. Never a skill that is
+  // neither (e.g. a shroud skill sharing the key with a weapon skill while out of shroud).
+  std::optional<uint32_t> pick;
+  const auto rec = current(nowMs);
+  for (uint32_t q : rec.queue)
+    if (!pick && std::find(candidates.begin(), candidates.end(), q) != candidates.end()) pick = q;
+  for (const Rule& rule : rotation_.priority)
+    if (!pick && std::find(candidates.begin(), candidates.end(), rule.skill) != candidates.end() &&
+        ruleHolds(rule, state_, nowMs))
+      pick = rule.skill;
+  if (!pick) return std::nullopt;
+
+  onEvent(Event{EvKind::CastFire, nowMs, *pick});
+  return pick;
 }
 
 bool RotationEngine::pausedAt(uint64_t nowMs) const {
@@ -96,6 +155,16 @@ void RotationEngine::tick(uint64_t nowMs) {
 
 void RotationEngine::onEvent(const Event& e) {
   if (e.kind == EvKind::MapChange) { reset(); return; }
+
+  if (e.kind == EvKind::SkillHit) {
+    // The first hit of a cast stands in for the cast itself (ArcDPS has no realtime activations).
+    if (all_.count(e.skillId)) {
+      damageSeen_.insert(e.skillId);
+      if (isNewCast(e.skillId, e.timeMs)) onEvent(Event{EvKind::CastFire, e.timeMs, e.skillId});
+    }
+    onEvent(Event{EvKind::DamageToTarget, e.timeMs, e.skillId, 0, e.targetId});
+    return;
+  }
 
   // Coming back after a pause: the first rotation cast (which arrives before its damage) restarts the opener.
   if (e.kind == EvKind::CastFire && all_.count(e.skillId) && sawDamage_ && pausedAt(e.timeMs)) {
@@ -145,6 +214,7 @@ void RotationEngine::onEvent(const Event& e) {
       break;
     }
     case EvKind::CastFire:
+      if (slotOf(e.skillId).rfind("weapon", 0) == 0) learnedSet_[e.skillId] = state_.weaponSet();
       if (all_.count(e.skillId)) handleCast(e.skillId, e.timeMs, expected);
       break;
     default:
@@ -178,6 +248,8 @@ Recommendation RotationEngine::current(uint64_t nowMs) const {
   Recommendation rec;
   rec.mode = mode_;
   rec.paused = pausedAt(nowMs);
+  rec.openerTotal = rotation_.opener.size();
+  rec.openerDone = mode_ == Mode::Opener ? cursor_ : rotation_.opener.size();
   rec.recentDeviation = hasDeviation_ && nowMs >= lastDeviationMs_ && nowMs - lastDeviationMs_ < cfg_.deviationFlashMs;
 
   // Simulate forward on copies of the state, assuming the player follows each recommendation.
@@ -191,6 +263,7 @@ Recommendation RotationEngine::current(uint64_t nowMs) const {
   uint64_t t = nowMs;
   auto simCast = [&](uint32_t s) {
     rec.queue.push_back(s);
+    rec.readyInMs.push_back(cooldowns_.remainingMs(s, nowMs));
     sim.onEvent(Event{EvKind::CastFire, t, s});
     auto r = cooldowns_.rechargeMs(s);
     readyAt[s] = t + (r ? *r : 0);
@@ -206,6 +279,10 @@ Recommendation RotationEngine::current(uint64_t nowMs) const {
     if (!pick) break;
     if (pick->second > t) t = pick->second;  // wait for the cooldown in the simulation
     simCast(pick->first);
+  }
+  if (!rec.queue.empty()) {
+    const auto set = weaponSetOf(rec.queue[0]);
+    rec.needSwap = set && *set != state_.weaponSet();
   }
   return rec;
 }

@@ -16,11 +16,20 @@ struct EvCombatData {
   uint64_t revision;
 };
 
+// Statechanges newer than the vendored ArcDPS.h (see ArcDPS evtc README).
+constexpr uint8_t kCbtsBuffApply = 69;
+constexpr uint8_t kCbtsBuffRemoveSingle = 71;
+constexpr uint8_t kCbtsBuffRemoveAll = 72;
+
+/// Squad = realtime area events (buffs, combat, weapon swap; damage arrives ~2 s late).
+/// Local = chatbox events (damage, immediately). ArcDPS sends no skill activations in realtime.
+enum class Channel { Squad, Local };
+
 /// Translates ArcDPS combat events of the local player into neutral core events.
 class ArcAdapter {
  public:
   std::vector<Event> translate(const ArcDPS::CombatEvent& ev, const ArcDPS::AgentShort* src,
-                               const ArcDPS::AgentShort* dst);
+                               const ArcDPS::AgentShort* dst, Channel channel = Channel::Squad);
   void reset() { pending_.reset(); }
 
  private:
