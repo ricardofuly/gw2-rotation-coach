@@ -73,6 +73,6 @@ extern "C" __declspec(dllexport) AddonDefinition_t* GetAddonDef() {
   gDef.Unload = Unload;
   gDef.Flags = AF_None;
   gDef.Provider = UP_GitHub;
-  gDef.UpdateLink = "https://github.com/gw2-rotation-coach/gw2-rotation-coach";
+  gDef.UpdateLink = "https://github.com/ricardofuly/gw2-rotation-coach";
   return &gDef;
 }

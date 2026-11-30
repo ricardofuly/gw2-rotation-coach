@@ -27,7 +27,7 @@ inline std::string relUtf8(const std::filesystem::path& file, const std::filesys
   return std::string(u.begin(), u.end());
 }
 
-inline constexpr const char* kPublicBase = "https://gw2-rotation-coach.github.io/gw2-rotation-coach/";
+inline constexpr const char* kPublicBase = "https://ricardofuly.github.io/gw2-rotation-coach/";
 
 /// Threads:
 ///  - render thread: render(), renderOptions(); the only thread that reads or writes settings_.

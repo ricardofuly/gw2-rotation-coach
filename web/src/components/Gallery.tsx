@@ -95,7 +95,7 @@ export function Gallery({ onLoad }: { onLoad: (r: Rotation) => void }) {
       </ul>
       <div className="gallery__footer">
         <LogSources />
-        <a href={`${REPO_URL}/blob/main/rotations/README.md`} target="_blank" rel="noreferrer">{t("submit")}</a>
+        <a href={`${REPO_URL}/blob/master/rotations/README.md`} target="_blank" rel="noreferrer">{t("submit")}</a>
       </div>
     </div>
   );

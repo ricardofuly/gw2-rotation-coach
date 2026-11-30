@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["rotations/**", "schema/**", "web/scripts/**", "web/src/model/**"]
   push:
-    branches: [main]
+    branches: [master]
     paths: ["rotations/**", "schema/**"]
 
 permissions:

@@ -2,7 +2,7 @@ name: Addon
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     tags: ["v*"]
     paths: ["addon/**", "schema/**", ".github/workflows/addon.yml"]
   pull_request:
