@@ -45,7 +45,7 @@ cmake --build --preset x64-release
 ./out/build/Release/rc_tests.exe
 ```
 
-Requires Visual Studio 2026 (or use the `ci` preset with Visual Studio 2022) and CMake ≥ 3.25.
+Requires Visual Studio 2026 (or the `ci` preset, which uses the newest installed Visual Studio) and CMake ≥ 3.25.
 
 ---
 

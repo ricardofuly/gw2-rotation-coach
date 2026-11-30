@@ -75,7 +75,7 @@ npm --prefix web run rotations:check
 npm --prefix web run benchmarks     # generate drafts for new entries in rotations/sources.json
 ```
 
-**Addon** (Visual Studio 2026, or the `ci` preset with Visual Studio 2022; CMake ≥ 3.25)
+**Addon** (Visual Studio 2026, or the `ci` preset with any recent Visual Studio; CMake ≥ 3.25)
 
 ```powershell
 cd addon
